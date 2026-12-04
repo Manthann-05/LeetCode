@@ -1,0 +1,60 @@
+<h2><a href="https://codeforces.com/contest/1883/problem/B" target="_blank" rel="noopener noreferrer">1883B — Chemistry</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 900 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1883B](https://codeforces.com/contest/1883/problem/B) |
+
+## Topics
+`strings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. Chemistry</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You are given a string $$$s$$$ of length $$$n$$$, consisting of lowercase Latin letters, and an integer $$$k$$$.</p><p>You need to check if it is possible to remove <span class="tex-font-style-bf">exactly</span> $$$k$$$ characters from the string $$$s$$$ in such a way that the remaining characters can be rearranged to form a palindrome. Note that you can reorder the remaining characters in any way.</p><p>A palindrome is a string that reads the same forwards and backwards. For example, the strings "<span class="tex-font-style-tt">z</span>", "<span class="tex-font-style-tt">aaa</span>", "<span class="tex-font-style-tt">aba</span>", "<span class="tex-font-style-tt">abccba</span>" are palindromes, while the strings "<span class="tex-font-style-tt">codeforces</span>", "<span class="tex-font-style-tt">reality</span>", "<span class="tex-font-style-tt">ab</span>" are not.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test consists of multiple test cases. The first line contains a single integer $$$t$$$ ($$$1 \leq t \leq 10^4$$$) — the number of the test cases. This is followed by their description.</p><p>The first line of each test case contains two integers $$$n$$$ and $$$k$$$ ($$$0 \leq k  \lt  n \leq 10^5$$$) — the length of the string $$$s$$$ and the number of characters to be deleted.</p><p>The second line of each test case contains a string $$$s$$$ of length $$$n$$$, consisting of lowercase Latin letters.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output "<span class="tex-font-style-tt">YES</span>" if it is possible to remove exactly $$$k$$$ characters from the string $$$s$$$ in such a way that the remaining characters can be rearranged to form a palindrome, and "<span class="tex-font-style-tt">NO</span>" otherwise.</p><p>You can output the answer in any case (uppercase or lowercase). For example, the strings "<span class="tex-font-style-tt">yEs</span>", "<span class="tex-font-style-tt">yes</span>", "<span class="tex-font-style-tt">Yes</span>", and "<span class="tex-font-style-tt">YES</span>" will be recognized as positive answers.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id005980276305002828" id="id004718575348195516" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="14
+1 0
+a
+2 0
+ab
+2 1
+ba
+3 1
+abb
+3 2
+abc
+6 2
+bacacd
+6 2
+fagbza
+6 2
+zwaafa
+7 2
+taagaak
+14 3
+ttrraakkttoorr
+5 3
+debdb
+5 4
+ecadc
+5 3
+debca
+5 3
+abaac
+" id="id005980276305002828"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">14</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 0</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">a</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2 0</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">ab</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">2 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">ba</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">3 1</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">abb</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">3 2</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">abc</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">6 2</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">bacacd</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">6 2</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">fagbza</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">6 2</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">zwaafa</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">7 2</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">taagaak</div><div class="test-example-line test-example-line-even test-example-line-10" bis_skin_checked="1">14 3</div><div class="test-example-line test-example-line-even test-example-line-10" bis_skin_checked="1">ttrraakkttoorr</div><div class="test-example-line test-example-line-odd test-example-line-11" bis_skin_checked="1">5 3</div><div class="test-example-line test-example-line-odd test-example-line-11" bis_skin_checked="1">debdb</div><div class="test-example-line test-example-line-even test-example-line-12" bis_skin_checked="1">5 4</div><div class="test-example-line test-example-line-even test-example-line-12" bis_skin_checked="1">ecadc</div><div class="test-example-line test-example-line-odd test-example-line-13" bis_skin_checked="1">5 3</div><div class="test-example-line test-example-line-odd test-example-line-13" bis_skin_checked="1">debca</div><div class="test-example-line test-example-line-even test-example-line-14" bis_skin_checked="1">5 3</div><div class="test-example-line test-example-line-even test-example-line-14" bis_skin_checked="1">abaac</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id005087671150419574" id="id0012390906234759058" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id005087671150419574">YES
+NO
+YES
+YES
+YES
+YES
+NO
+NO
+YES
+YES
+YES
+YES
+NO
+YES
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, nothing can be removed, and the string "<span class="tex-font-style-tt">a</span>" is a palindrome.</p><p>In the second test case, nothing can be removed, but the strings "<span class="tex-font-style-tt">ab</span>" and "<span class="tex-font-style-tt">ba</span>" are not palindromes.</p><p>In the third test case, any character can be removed, and the resulting string will be a palindrome.</p><p>In the fourth test case, one occurrence of the character "<span class="tex-font-style-tt">a</span>" can be removed, resulting in the string "<span class="tex-font-style-tt">bb</span>", which is a palindrome.</p><p>In the sixth test case, one occurrence of the characters "<span class="tex-font-style-tt">b</span>" and "<span class="tex-font-style-tt">d</span>" can be removed, resulting in the string "<span class="tex-font-style-tt">acac</span>", which can be rearranged to the string "<span class="tex-font-style-tt">acca</span>".</p><p>In the ninth test case, one occurrence of the characters "<span class="tex-font-style-tt">t</span>" and "<span class="tex-font-style-tt">k</span>" can be removed, resulting in the string "<span class="tex-font-style-tt">aagaa</span>", which is a palindrome.</p></div>
