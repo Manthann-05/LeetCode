@@ -1,0 +1,29 @@
+<h2><a href="https://codeforces.com/contest/2234/problem/B" target="_blank" rel="noopener noreferrer">2234B — Palindrome, Twelve and Two Terms</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2234B](https://codeforces.com/contest/2234/problem/B) |
+
+## Topics
+`brute force` `constructive algorithms` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. Palindrome, Twelve and Two Terms</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1.5 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You are given a positive integer $$$n$$$. A pair of non-negative integers $$$a, b$$$ is called beautiful if the following conditions hold:</p><ul><li> $$$a + b = n$$$. </li><li> The number $$$a$$$ is a palindrome.$$$^{\text{∗}}$$$ </li><li> The number $$$b$$$ is divisible by $$$12$$$.</li></ul><p>You need to find a beautiful pair or report that it does not exist.</p><div class="statement-footnote" bis_skin_checked="1"><p>$$$^{\text{∗}}$$$A number is called a <span class="tex-font-style-it">palindrome</span> if and only if it remains the same when its digits (in decimal notation) are written in reverse order. For example, the numbers $$$12321$$$, $$$6776$$$, $$$5$$$, $$$0$$$ are palindromes, while the numbers $$$123$$$ and $$$69$$$ — are not.</p></div></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1 \le t \le 10^4$$$). The description of the test cases follows.</p><p>The only line of each test case contains a single integer $$$n$$$ ($$$1 \leq n \leq 10^{18}$$$).</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, if such $$$a$$$ and $$$b$$$ exist, output $$$a$$$ and $$$b$$$ on a separate line, separated by a space. Otherwise, output $$$-1$$$ on a separate line.</p><p>If there are several beautiful pairs $$$a, b$$$, you may output any of them.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id005185213523590481" id="id007475410574418113" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="6
+1
+10
+310
+12
+1000000000
+6111111111111111
+" id="id005185213523590481"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">10</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">310</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">12</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">1000000000</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">6111111111111111</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id008665372213963616" id="id009590927036710111" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id008665372213963616">1 0
+-1
+262 48
+0 12
+889989988 110010012
+111111111111111 6000000000000000</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, $$$a = 1$$$ is a palindrome, and $$$b = 0$$$ is divisible by $$$12$$$, and $$$a + b = 1 = n$$$, so the answer satisfies the condition.</p><p>In the second test case, it can be shown that no pair $$$a, b$$$ is suitable.</p><p>In the third test case, $$$a = 262$$$ is a palindrome, and $$$b = 48$$$ is divisible by $$$12$$$, and $$$a + b = 310 = n$$$, so the answer satisfies the condition.</p></div>
