@@ -1,0 +1,26 @@
+<h2><a href="https://codeforces.com/contest/1765/problem/M" target="_blank" rel="noopener noreferrer">1765M — Minimum LCM</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1000 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1765M](https://codeforces.com/contest/1765/problem/M) |
+
+## Topics
+`math` `number theory`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">M. Minimum LCM</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>512 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You are given an integer $$$n$$$.</p><p>Your task is to find two positive (greater than $$$0$$$) integers $$$a$$$ and $$$b$$$ such that $$$a+b=n$$$ and the least common multiple (LCM) of $$$a$$$ and $$$b$$$ is the minimum among all possible values of $$$a$$$ and $$$b$$$. If there are multiple answers, you can print any of them.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \le t \le 100$$$) — the number of test cases.</p><p>The first line of each test case contains a single integer $$$n$$$ ($$$2 \le n \le 10^9$$$).</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print two positive integers $$$a$$$ and $$$b$$$ — the answer to the problem. If there are multiple answers, you can print any of them.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id009184137831594472" id="id007375735490801297" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="4
+2
+9
+5
+10
+" id="id009184137831594472"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">9</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">10</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0012563594951610235" id="id007624444076562523" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0012563594951610235">1 1
+3 6
+1 4
+5 5
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the second example, there are $$$8$$$ possible pairs of $$$a$$$ and $$$b$$$:</p><ul> <li> $$$a = 1$$$, $$$b = 8$$$, $$$LCM(1, 8) = 8$$$; </li><li> $$$a = 2$$$, $$$b = 7$$$, $$$LCM(2, 7) = 14$$$; </li><li> $$$a = 3$$$, $$$b = 6$$$, $$$LCM(3, 6) = 6$$$; </li><li> $$$a = 4$$$, $$$b = 5$$$, $$$LCM(4, 5) = 20$$$; </li><li> $$$a = 5$$$, $$$b = 4$$$, $$$LCM(5, 4) = 20$$$; </li><li> $$$a = 6$$$, $$$b = 3$$$, $$$LCM(6, 3) = 6$$$; </li><li> $$$a = 7$$$, $$$b = 2$$$, $$$LCM(7, 2) = 14$$$; </li><li> $$$a = 8$$$, $$$b = 1$$$, $$$LCM(8, 1) = 8$$$. </li></ul><p>In the third example, there are $$$5$$$ possible pairs of $$$a$$$ and $$$b$$$:</p><ul> <li> $$$a = 1$$$, $$$b = 4$$$, $$$LCM(1, 4) = 4$$$; </li><li> $$$a = 2$$$, $$$b = 3$$$, $$$LCM(2, 3) = 6$$$; </li><li> $$$a = 3$$$, $$$b = 2$$$, $$$LCM(3, 2) = 6$$$; </li><li> $$$a = 4$$$, $$$b = 1$$$, $$$LCM(4, 1) = 4$$$. </li></ul></div>
