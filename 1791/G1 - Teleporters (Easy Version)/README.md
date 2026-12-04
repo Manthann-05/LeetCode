@@ -1,0 +1,48 @@
+<h2><a href="https://codeforces.com/contest/1791/problem/G1" target="_blank" rel="noopener noreferrer">1791G1 — Teleporters (Easy Version)</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1100 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1791G1](https://codeforces.com/contest/1791/problem/G1) |
+
+## Topics
+`greedy` `sortings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">G1. Teleporters (Easy Version)</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p><span class="tex-font-style-bf">The only difference between the easy and hard versions are the locations you can teleport to.</span></p><p>Consider the points $$$0, 1, \dots, n$$$ on the number line. There is a teleporter located on each of the points $$$1, 2, \dots, n$$$. At point $$$i$$$, you can do the following:</p><ul> <li> Move left one unit: it costs $$$1$$$ coin. </li><li> Move right one unit: it costs $$$1$$$ coin. </li><li> Use a teleporter at point $$$i$$$, if it exists: it costs $$$a_i$$$ coins. As a result, you teleport to point $$$0$$$. Once you use a teleporter, you <span class="tex-font-style-bf">can't</span> use it again. </li></ul><p>You have $$$c$$$ coins, and you start at point $$$0$$$. What's the most number of teleporters you can use?</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The input consists of multiple test cases. The first line contains an integer $$$t$$$ ($$$1 \leq t \leq 1000$$$) — the number of test cases. The descriptions of the test cases follow.</p><p>The first line of each test case contains two integers $$$n$$$ and $$$c$$$ ($$$1 \leq n \leq 2\cdot10^5$$$; $$$1 \leq c \leq 10^9$$$)  — the length of the array and the number of coins you have respectively.</p><p>The following line contains $$$n$$$ space-separated integers $$$a_1, a_2, \dots, a_n$$$ ($$$1 \leq a_i \leq 10^9$$$) — the costs to use the teleporters.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$2\cdot10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output the maximum number of teleporters you can use.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id001894496591647089" id="id008926415730859627" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="10
+5 6
+1 1 1 1 1
+8 32
+100 52 13 6 9 4 100 35
+1 1
+5
+4 5
+4 3 2 1
+5 9
+2 3 1 4 1
+5 8
+2 3 1 4 1
+4 3
+2 3 4 1
+4 9
+5 4 3 3
+2 14
+7 5
+5 600000000
+500000000 400000000 300000000 200000000 100000000
+" id="id001894496591647089"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">10</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">5 6</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 1 1 1 1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">8 32</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">100 52 13 6 9 4 100 35</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">1 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4 5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4 3 2 1</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">5 9</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">2 3 1 4 1</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">5 8</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">2 3 1 4 1</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">4 3</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">2 3 4 1</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">4 9</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">5 4 3 3</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">2 14</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">7 5</div><div class="test-example-line test-example-line-even test-example-line-10" bis_skin_checked="1">5 600000000</div><div class="test-example-line test-example-line-even test-example-line-10" bis_skin_checked="1">500000000 400000000 300000000 200000000 100000000</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id006320675480643273" id="id009807275784760077" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id006320675480643273">2
+2
+0
+1
+2
+2
+1
+1
+1
+2
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, you can move one unit to the right, use the teleporter at index $$$1$$$ and teleport to point $$$0$$$, move two units to the right and use the teleporter at index $$$2$$$. You are left with $$$6-1-1-2-1 = 1$$$ coins you don't have enough coins to use another teleporter. You have used two teleporters, so the answer is two.</p><p>In the second test case, you go four units to the right and use the teleporter to go to $$$0$$$, then go six units right and use the teleporter at index $$$6$$$ to go to $$$0$$$. The total cost will be $$$4+6+6+4 = 20$$$. You are left with $$$12$$$ coins, but it is not enough to reach any other teleporter and use it so the answer is $$$2$$$.</p><p>In the third test case, you don't have enough coins to use any teleporter, so the answer is zero.</p></div>
