@@ -1,0 +1,17 @@
+<h2><a href="https://codeforces.com/contest/546/problem/A" target="_blank" rel="noopener noreferrer">546A — Soldier and Bananas</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 546A](https://codeforces.com/contest/546/problem/A) |
+
+## Topics
+`brute force` `implementation` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Soldier and Bananas</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>A soldier wants to buy <span class="tex-span"><i>w</i></span> bananas in the shop. He has to pay <span class="tex-span"><i>k</i></span> dollars for the first banana, <span class="tex-span">2<i>k</i></span> dollars for the second one and so on (in other words, he has to pay <span class="tex-span"><i>i</i>·<i>k</i></span> dollars for the <span class="tex-span"><i>i</i></span>-th banana). </p><p>He has <span class="tex-span"><i>n</i></span> dollars. How many dollars does he have to borrow from his friend soldier to buy <span class="tex-span"><i>w</i></span> bananas?</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains three positive integers <span class="tex-span"><i>k</i>, <i>n</i>, <i>w</i></span> (<span class="tex-span">1  ≤  <i>k</i>, <i>w</i>  ≤  1000</span>, <span class="tex-span">0 ≤ <i>n</i> ≤ 10<sup class="upper-index">9</sup></span>), the cost of the first banana, initial number of dollars the soldier has and number of bananas he wants. </p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>Output one integer — the amount of dollars that the soldier must borrow from his friend. If he doesn't have to borrow money, output <span class="tex-span">0</span>.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Examples</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id002641535443684079" id="id0014486421810458816" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id002641535443684079">3 17 4<br></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id006039754390489254" id="id0012927239969615734" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id006039754390489254">13</pre></div></div></div>
