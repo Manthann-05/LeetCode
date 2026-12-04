@@ -1,0 +1,36 @@
+<h2><a href="https://codeforces.com/contest/1789/problem/A" target="_blank" rel="noopener noreferrer">1789A — Serval and Mocha's Array</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1789A](https://codeforces.com/contest/1789/problem/A) |
+
+## Topics
+`brute force` `math` `number theory`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Serval and Mocha's Array</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>Mocha likes arrays, and Serval gave her an array consisting of positive integers as a gift.</p><p>Mocha thinks that for an array of positive integers $$$a$$$, it is <span class="tex-font-style-it">good</span> iff the <a href="https://en.wikipedia.org/wiki/Greatest_common_divisor">greatest common divisor</a> of all the elements in $$$a$$$ is no more than its length. And for an array of at least $$$2$$$ positive integers, it is <span class="tex-font-style-it">beautiful</span> iff all of its prefixes whose length is no less than $$$2$$$ are good. </p><p>For example:</p><ul> <li> $$$[3,6]$$$ is not good, because $$$\gcd(3,6)=3$$$ is greater than its length $$$2$$$. </li><li> $$$[1,2,4]$$$ is both good and beautiful, because all of its prefixes whose length is no less than $$$2$$$, which are $$$[1,2]$$$ and $$$[1,2,4]$$$, are both good. </li><li> $$$[3,6,1]$$$ is good but not beautiful, because $$$[3,6]$$$ is not good. </li></ul><p>Now Mocha gives you the gift array $$$a$$$ of $$$n$$$ positive integers, and she wants to know whether array $$$a$$$ could become beautiful by reordering the elements in $$$a$$$. It is allowed to keep the array $$$a$$$ unchanged.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1\leq t\leq 500$$$). The description of the test cases follows.</p><p>The first line of each test case contains a single integer $$$n$$$ ($$$2\leq n\leq 100$$$) — the length of array $$$a$$$.</p><p>The second line of each test case contains $$$n$$$ integers $$$a_1,a_2,\ldots,a_n$$$ ($$$1\leq a_1,a_2,\ldots,a_n\leq 10^6$$$) — the elements of array $$$a$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print <span class="tex-font-style-tt">Yes</span> if it is possible to reorder the elements in $$$a$$$ to make it beautiful, and print <span class="tex-font-style-tt">No</span> if not.</p><p>You can output <span class="tex-font-style-tt">Yes</span> and <span class="tex-font-style-tt">No</span> in any case (for example, strings <span class="tex-font-style-tt">yEs</span>, <span class="tex-font-style-tt">yes</span>, <span class="tex-font-style-tt">Yes</span> and <span class="tex-font-style-tt">YES</span> will be recognized as a positive response).</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0036776346382414904" id="id008826175164752426" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="6
+2
+3 6
+3
+1 2 4
+3
+3 6 1
+3
+15 35 21
+4
+35 10 35 14
+5
+1261 227821 143 4171 1941
+" id="id0036776346382414904"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3 6</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 2 4</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3 6 1</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">15 35 21</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">35 10 35 14</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">1261 227821 143 4171 1941</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id007292886973781844" id="id0020631571117251213" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id007292886973781844">No
+Yes
+Yes
+No
+Yes
+Yes
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, neither $$$[3,6]$$$ nor $$$[6,3]$$$ are beautiful, so it's impossible to obtain a beautiful array by reordering the elements in $$$a$$$.</p><p>In the second test case, $$$[1,2,4]$$$ is already beautiful. Keeping the array $$$a$$$ unchanged can obtain a beautiful array.</p></div>
