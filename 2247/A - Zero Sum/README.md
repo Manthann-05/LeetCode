@@ -1,0 +1,33 @@
+<h2><a href="https://codeforces.com/contest/2247/problem/A" target="_blank" rel="noopener noreferrer">2247A — Zero Sum</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2247A](https://codeforces.com/contest/2247/problem/A) |
+
+## Topics
+`constructive algorithms` `dp` `number theory`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Zero Sum</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>  </p><p>You are given an array $$$a$$$ of length $$$n$$$, consisting only of $$$-1$$$ and $$$1$$$.</p><p>You may perform the following operation on $$$a$$$ any number of times:</p><ol> <li> Choose an index $$$i$$$ satisfying $$$1 \le i \le n - 1$$$. </li><li> Assign $$$a_i = -a_i$$$ and $$$a_{i + 1} = -a_{i + 1}$$$. </li></ol><p>Determine whether it is possible to make the sum of elements of $$$a$$$ equal to $$$0$$$.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1 \le t \le 200$$$). The description of the test cases follows.</p><p>The first line of each test case contains a single integer $$$n$$$ ($$$1 \le n \le 100$$$) — the length of array $$$a$$$.</p><p>The second line of each test case contains $$$n$$$ integers $$$a_1, a_2, \ldots, a_n$$$ ($$$a_i \in \{-1, 1\}$$$) — the array $$$a$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print "<span class="tex-font-style-tt">YES</span>" if it is possible to make the sum of elements of $$$a$$$ equal to $$$0$$$, and "<span class="tex-font-style-tt">NO</span>" otherwise.</p><p>You can output the answer in any case (upper or lower). For example, the strings "<span class="tex-font-style-tt">yEs</span>", "<span class="tex-font-style-tt">yes</span>", "<span class="tex-font-style-tt">Yes</span>", and "<span class="tex-font-style-tt">YES</span>" will be recognized as positive responses.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0022463639924531908" id="id005748413135954153" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="5
+1
+-1
+2
+1 -1
+2
+1 1
+5
+1 -1 1 -1 1
+6
+-1 1 -1 -1 -1 -1
+" id="id0022463639924531908"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">-1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 -1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">1 1</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">1 -1 1 -1 1</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">-1 1 -1 -1 -1 -1</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0012412993227697955" id="id008574612076749804" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="NO
+YES
+NO
+NO
+YES
+" id="id0012412993227697955"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">NO</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">YES</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">NO</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">NO</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">YES</div></pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first example, we cannot perform any operations, and the sum of elements of $$$a$$$ equals $$$-1 \neq 0$$$, so the answer is "<span class="tex-font-style-tt">NO</span>".</p><p>In the second example, the sum of elements of $$$a$$$ is already $$$0$$$, so the answer is "<span class="tex-font-style-tt">YES</span>".</p><p>In the fifth example, we can perform an operation with $$$i = 3$$$, transforming $$$a$$$ as follows: $$$[-1, 1, \color{red}{-1, -1}, -1, -1] \rightarrow [-1, 1, \color{red}{1, 1}, -1, -1]$$$. The sum of the resulting array is $$$0$$$, so the answer is "<span class="tex-font-style-tt">YES</span>".</p></div>
