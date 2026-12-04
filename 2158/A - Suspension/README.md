@@ -1,0 +1,33 @@
+<h2><a href="https://codeforces.com/contest/2158/problem/A" target="_blank" rel="noopener noreferrer">2158A — Suspension</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2158A](https://codeforces.com/contest/2158/problem/A) |
+
+## Topics
+`constructive algorithms` `greedy` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Suspension</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>A game is being played which initially consists of $$$n$$$ players. On fouls, the referee is allowed to award yellow and red cards. The total number of yellow cards $$$y$$$ and red cards $$$r$$$ awarded to players is known for the game.</p><p>There are $$$2$$$ ways a player can be suspended: </p><ul> <li> Receiving a red card. </li><li> Receiving $$$2$$$ yellow cards. </li></ul><p>Once a player is suspended, they are removed from the game and can't receive any more cards. Determine the maximum number of players suspended from the game possible.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1 \le t \le 500$$$). The description of the test cases follows. </p><p>The first line of each test case contains an integer $$$n$$$ ($$$1 \le n \le 100$$$).</p><p>The second line of each test case contains two integers $$$y$$$ and $$$r$$$ ($$$0 \le r \le n$$$, $$$0 \le y + r \le 2n$$$).</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print one line containing a single integer — denoting the maximum number of players suspended from the game possible.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0020841478034706917" id="id003377231372127659" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="5
+3
+1 2
+2
+0 0
+4
+6 0
+3
+3 3
+10
+11 5
+" id="id0020841478034706917"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">0 0</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">6 0</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">3 3</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">10</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">11 5</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0005197858804110489" id="id007168024068076616" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="2
+0
+3
+3
+10
+" id="id0005197858804110489"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">0</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">10</div></pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>For the first test case: </p><ul> <li> One of the possible ways to achieve maximum: Player $$$2$$$ receives a red card, Player $$$3$$$ receives a yellow card followed by a red card. </li><li> This way Player $$$2$$$ and $$$3$$$ are suspended. </li></ul><p>For the second test case: </p><ul> <li> No cards are awarded at all, so no one is suspended. </li></ul><p>For the third test case: </p><ul> <li> One of the possible ways to achieve maximum: Player $$$1$$$ receives $$$2$$$ yellow cards, Player $$$2$$$ receives $$$2$$$ yellow cards, and Player $$$4$$$ receives $$$2$$$ yellow cards. </li><li> This way Player $$$1$$$, $$$2$$$, and $$$4$$$ are suspended. </li></ul></div>
