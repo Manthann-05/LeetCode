@@ -1,0 +1,28 @@
+<h2><a href="https://codeforces.com/contest/2170/problem/A" target="_blank" rel="noopener noreferrer">2170A — Maximum Neighborhood</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2170A](https://codeforces.com/contest/2170/problem/A) |
+
+## Topics
+`bitmasks` `brute force` `greedy` `implementation` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Maximum Neighborhood</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>512 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>Consider an $$$n \times n$$$ grid filled with numbers as follows: </p><ul> <li> the first row contains integers from $$$1$$$ to $$$n$$$ from left to right; </li><li> the second row contains integers from $$$(n+1)$$$ to $$$2n$$$ from left to right; </li><li> this pattern continues until the $$$n$$$-th row, which contains integers from $$$(n^2-n+1)$$$ to $$$n^2$$$ from left to right. </li></ul><p>Let's define the cost of a cell as its value plus the sum of its neighboring cells' values. Two cells are considered neighboring if they share a side.</p><p>Your task is to calculate the maximum cost among all cells in the grid.</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/a6ba7eedd87ca0c721dfc96741adf90a92e91d57.png" style="zoom: 50.0%;max-width: 100.0%;max-height: 100.0%;"> The grid for $$$n = 4$$$ and the optimal answer for it. The yellow cell has the maximum possible cost; the green cells are its neighbors. The cost of the cell is $$$15+11+14+16=56$$$. </center></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \le t \le 100$$$) — the number of test cases.</p><p>The only line of each test case contains a single integer $$$n$$$ ($$$1 \le n \le 100$$$).</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print a single integer — the maximum cost among all cells in the grid.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id008123043166710047" id="id004014291195241587" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="5
+1
+2
+3
+4
+5
+" id="id008123043166710047"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">5</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0007448091850380878" id="id001496458163352412" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="1
+9
+29
+56
+95
+" id="id0007448091850380878"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">9</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">29</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">56</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">95</div></pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first example, there is only $$$1$$$ cell with the cost $$$1$$$.</p><p>In the second example, the cell with value $$$4$$$ has the maximum cost: $$$4 + 2 + 3 = 9$$$.</p><p>In the third example, the cell with value $$$8$$$ has the maximum cost: $$$8 + 5 + 7 + 9 = 29$$$.</p><p>In the fourth example, the cell with value $$$15$$$ has the maximum cost: $$$15 + 11 + 14 + 16 = 56$$$.</p><p>In the fifth example, the cell with value $$$19$$$ has the maximum cost: $$$19 + 14 + 18 + 20 + 24 = 95$$$.</p></div>
