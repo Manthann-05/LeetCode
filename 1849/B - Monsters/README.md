@@ -1,0 +1,27 @@
+<h2><a href="https://codeforces.com/contest/1849/problem/B" target="_blank" rel="noopener noreferrer">1849B — Monsters</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1000 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1849B](https://codeforces.com/contest/1849/problem/B) |
+
+## Topics
+`greedy` `math` `sortings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. Monsters</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>Monocarp is playing yet another computer game. And yet again, his character is killing some monsters. There are $$$n$$$ monsters, numbered from $$$1$$$ to $$$n$$$, and the $$$i$$$-th of them has $$$a_i$$$ health points initially.</p><p>Monocarp's character has an ability that deals $$$k$$$ damage to the monster with the <span class="tex-font-style-bf">highest current health</span>. If there are several of them, <span class="tex-font-style-bf">the one with the smaller index is chosen</span>. If a monster's health becomes less than or equal to $$$0$$$ after Monocarp uses his ability, then it dies.</p><p>Monocarp uses his ability until all monsters die. Your task is to determine the order in which monsters will die.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \le t \le 10^4$$$) — the number of test cases.</p><p>The first line of each test case contains two integers $$$n$$$ and $$$k$$$ ($$$1 \le n \le 3 \cdot 10^5$$$; $$$1 \le k \le 10^9$$$) — the number of monsters and the damage which Monocarp's ability deals.</p><p>The second line contains $$$n$$$ integers $$$a_1, a_2, \dots, a_n$$$ ($$$1 \le a_i \le 10^9$$$) — the initial health points of monsters.</p><p>The sum of $$$n$$$ over all test cases doesn't exceed $$$3 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print $$$n$$$ integers — the indices of monsters in the order they die. </p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id009828209259347032" id="id005165234036287224" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="3
+3 2
+1 2 3
+2 3
+1 1
+4 3
+2 8 3 5
+" id="id009828209259347032"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3 2</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 2 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">4 3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">2 8 3 5</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0005172176630243086" id="id009545456961257818" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0005172176630243086">2 1 3 
+1 2 
+3 1 2 4 
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first example, the health points change as follows: $$$[1, 2, \underline{3}] \rightarrow [1, \underline{2}, 1] \rightarrow [\underline{1}, 0, 1] \rightarrow [-1, 0, \underline{1}] \rightarrow [-1, 0, -1]$$$. The monster that is going to take damage the next time Monocarp uses his ability is underlined.</p><p>In the second example, the health points change as follows: $$$[\underline{1}, 1] \rightarrow [-2, \underline{1}] \rightarrow [-2, -2]$$$.</p><p>In the third example, the health points change as follows: $$$[2, \underline{8}, 3, 5] \rightarrow [2, \underline{5}, 3, 5] \rightarrow [2, 2, 3, \underline{5}] \rightarrow [2, 2, \underline{3}, 2] \rightarrow [\underline{2}, 2, 0, 2] \rightarrow [-1, \underline{2}, 0, 2] \rightarrow [-1, -1, 0, \underline{2}] \rightarrow [-1, -1, 0, -1]$$$. </p></div>
