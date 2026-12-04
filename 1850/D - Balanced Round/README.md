@@ -1,0 +1,39 @@
+<h2><a href="https://codeforces.com/contest/1850/problem/D" target="_blank" rel="noopener noreferrer">1850D — Balanced Round</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 900 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1850D](https://codeforces.com/contest/1850/problem/D) |
+
+## Topics
+`brute force` `greedy` `implementation` `sortings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">D. Balanced Round</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You are the author of a Codeforces round and have prepared $$$n$$$ problems you are going to set, problem $$$i$$$ having difficulty $$$a_i$$$. You will do the following process: </p><ul> <li> remove some (possibly zero) problems from the list; </li><li> rearrange the remaining problems in any order you wish. </li></ul><p>A round is considered <span class="tex-font-style-it">balanced</span> if and only if the absolute difference between the difficulty of any two consecutive problems is at most $$$k$$$ (less or equal than $$$k$$$).</p><p>What is the minimum number of problems you have to remove so that an arrangement of problems is balanced?</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \leq t \leq 1000$$$) — the number of test cases.</p><p>The first line of each test case contains two positive integers $$$n$$$ ($$$1 \leq n \leq 2 \cdot 10^5$$$) and $$$k$$$ ($$$1 \leq k \leq 10^9$$$) — the number of problems, and the maximum allowed absolute difference between consecutive problems.</p><p>The second line of each test case contains $$$n$$$ space-separated integers $$$a_i$$$ ($$$1 \leq a_i \leq 10^9$$$) — the difficulty of each problem.</p><p>Note that the sum of $$$n$$$ over all test cases doesn't exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output a single integer — the minimum number of problems you have to remove so that an arrangement of problems is balanced.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id006069453923246749" id="id005257143280853435" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="7
+5 1
+1 2 4 5 6
+1 2
+10
+8 3
+17 3 1 20 12 5 17 12
+4 2
+2 4 6 8
+5 3
+2 3 19 10 8
+3 4
+1 10 5
+8 1
+8 3 1 4 5 10 7 3
+" id="id006069453923246749"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">5 1</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 2 4 5 6</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">10</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">8 3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">17 3 1 20 12 5 17 12</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4 2</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">2 4 6 8</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">5 3</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">2 3 19 10 8</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">3 4</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">1 10 5</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">8 1</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">8 3 1 4 5 10 7 3</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id009392265166476664" id="id0011082011404274583" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id009392265166476664">2
+0
+5
+0
+3
+1
+4
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>For the first test case, we can remove the first $$$2$$$ problems and construct a set using problems with the difficulties $$$[4, 5, 6]$$$, with difficulties between adjacent problems equal to $$$|5 - 4| = 1 \leq 1$$$ and $$$|6 - 5| = 1 \leq 1$$$.</p><p>For the second test case, we can take the single problem and compose a round using the problem with difficulty $$$10$$$.</p></div>
