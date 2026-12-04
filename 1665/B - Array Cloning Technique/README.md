@@ -1,0 +1,36 @@
+<h2><a href="https://codeforces.com/contest/1665/problem/B" target="_blank" rel="noopener noreferrer">1665B — Array Cloning Technique</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 900 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1665B](https://codeforces.com/contest/1665/problem/B) |
+
+## Topics
+`constructive algorithms` `greedy` `sortings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. Array Cloning Technique</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You are given an array $$$a$$$ of $$$n$$$ integers. Initially there is only one copy of the given array.</p><p>You can do operations of two types:</p><ol> <li> Choose any array and clone it. After that there is one more copy of the chosen array. </li><li> Swap two elements from <span class="tex-font-style-bf">any</span> two copies (maybe in the same copy) on any positions. </li></ol><p>You need to find the minimal number of operations needed to obtain a copy where all elements are equal.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The input consists of multiple test cases. The first line contains a single integer $$$t$$$ ($$$1 \le t \le 10^4$$$) — the number of test cases. Description of the test cases follows.</p><p>The first line of each test case contains a single integer $$$n$$$ ($$$1 \le n \le 10^5$$$) — the length of the array $$$a$$$.</p><p>The second line of each test case contains $$$n$$$ integers $$$a_1, a_2, \ldots, a_n$$$ ($$$-10^9 \le a_i \le 10^9$$$) — the elements of the array $$$a$$$.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case output a single integer — the minimal number of operations needed to create at least one copy where all elements are equal.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0009540499225297827" id="id009872228130470565" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="6
+1
+1789
+6
+0 1 3 3 7 0
+2
+-1000000000 1000000000
+4
+4 3 2 1
+5
+2 5 7 6 3
+7
+1 1 1 1 1 1 1
+" id="id0009540499225297827"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1789</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">0 1 3 3 7 0</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">-1000000000 1000000000</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4 3 2 1</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">2 5 7 6 3</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">1 1 1 1 1 1 1</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id008417524991808859" id="id0004234192185366503" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id008417524991808859">0
+6
+2
+5
+7
+0
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case all elements in the array are already equal, that's why the answer is $$$0$$$.</p><p>In the second test case it is possible to create a copy of the given array. After that there will be two identical arrays:</p><p>$$$[ \ 0 \ 1 \ 3 \ 3 \ 7 \ 0 \ ]$$$ and $$$[ \ 0 \ 1 \ 3 \ 3 \ 7 \ 0 \ ]$$$</p><p>After that we can swap elements in a way so all zeroes are in one array:</p><p>$$$[ \ 0 \ \underline{0} \ \underline{0} \ 3 \ 7 \ 0 \ ]$$$ and $$$[ \ \underline{1} \ 1 \ 3 \ 3 \ 7 \ \underline{3} \ ]$$$</p><p>Now let's create a copy of the first array:</p><p>$$$[ \ 0 \ 0 \ 0 \ 3 \ 7 \ 0 \ ]$$$, $$$[ \ 0 \ 0 \ 0 \ 3 \ 7 \ 0 \ ]$$$ and $$$[ \ 1 \ 1 \ 3 \ 3 \ 7 \ 3 \ ]$$$</p><p>Let's swap elements in the first two copies:</p><p>$$$[ \ 0 \ 0 \ 0 \ \underline{0} \ \underline{0} \ 0 \ ]$$$, $$$[ \ \underline{3} \ \underline{7} \ 0 \ 3 \ 7 \ 0 \ ]$$$ and $$$[ \ 1 \ 1 \ 3 \ 3 \ 7 \ 3 \ ]$$$.</p><p>Finally, we made a copy where all elements are equal and made $$$6$$$ operations.</p><p>It can be proven that no fewer operations are enough.</p></div>
