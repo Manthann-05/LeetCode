@@ -1,0 +1,63 @@
+<h2><a href="https://codeforces.com/contest/1883/problem/C" target="_blank" rel="noopener noreferrer">1883C — Raspberries</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1000 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1883C](https://codeforces.com/contest/1883/problem/C) |
+
+## Topics
+`dp` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">C. Raspberries</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You are given an array of integers $$$a_1, a_2, \ldots, a_n$$$ and a number $$$k$$$ ($$$2 \leq k \leq 5$$$). In one operation, you can do the following:</p><ul><li> Choose an index $$$1 \leq i \leq n$$$,</li><li> Set $$$a_i = a_i + 1$$$.</li></ul><p>Find the minimum number of operations needed to make the product of all the numbers in the array $$$a_1 \cdot a_2 \cdot \ldots \cdot a_n$$$ divisible by $$$k$$$.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test consists of multiple test cases. The first line contains a single integer $$$t$$$ ($$$1 \leq t \leq 10^4$$$) — the number of test cases. Then follows the description of the test cases.</p><p>The first line of each test case contains two integers $$$n$$$ and $$$k$$$ ($$$2 \leq n \leq 10^5$$$, $$$2 \leq k \leq 5$$$) — the size of the array $$$a$$$ and the number $$$k$$$.</p><p>The second line of each test case contains $$$n$$$ integers $$$a_1, a_2, \ldots, a_n$$$ ($$$1 \leq a_i \leq 10$$$).</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output the minimum number of operations needed to make the product of all the numbers in the array divisible by $$$k$$$.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id009710839722188201" id="id002763364758957111" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="15
+2 5
+7 3
+3 3
+7 4 1
+5 2
+9 7 7 3 9
+5 5
+5 4 1 2 3
+7 4
+9 5 1 5 9 5 1
+3 4
+6 3 6
+3 4
+6 1 5
+3 4
+1 5 9
+4 4
+1 4 1 1
+3 4
+3 5 3
+4 5
+8 9 9 3
+2 5
+1 6
+2 5
+10 10
+4 5
+1 6 1 1
+2 5
+7 7
+" id="id009710839722188201"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">15</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2 5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">7 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">3 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">7 4 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">5 2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">9 7 7 3 9</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">5 5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">5 4 1 2 3</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">7 4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">9 5 1 5 9 5 1</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">3 4</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">6 3 6</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">3 4</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">6 1 5</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">3 4</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">1 5 9</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">4 4</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">1 4 1 1</div><div class="test-example-line test-example-line-even test-example-line-10" bis_skin_checked="1">3 4</div><div class="test-example-line test-example-line-even test-example-line-10" bis_skin_checked="1">3 5 3</div><div class="test-example-line test-example-line-odd test-example-line-11" bis_skin_checked="1">4 5</div><div class="test-example-line test-example-line-odd test-example-line-11" bis_skin_checked="1">8 9 9 3</div><div class="test-example-line test-example-line-even test-example-line-12" bis_skin_checked="1">2 5</div><div class="test-example-line test-example-line-even test-example-line-12" bis_skin_checked="1">1 6</div><div class="test-example-line test-example-line-odd test-example-line-13" bis_skin_checked="1">2 5</div><div class="test-example-line test-example-line-odd test-example-line-13" bis_skin_checked="1">10 10</div><div class="test-example-line test-example-line-even test-example-line-14" bis_skin_checked="1">4 5</div><div class="test-example-line test-example-line-even test-example-line-14" bis_skin_checked="1">1 6 1 1</div><div class="test-example-line test-example-line-odd test-example-line-15" bis_skin_checked="1">2 5</div><div class="test-example-line test-example-line-odd test-example-line-15" bis_skin_checked="1">7 7</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0010730943580164565" id="id0043880435297144127" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0010730943580164565">2
+2
+1
+0
+2
+0
+1
+2
+0
+1
+1
+4
+0
+4
+3
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, we need to choose the index $$$i = 2$$$ twice. After that, the array will be $$$a = [7, 5]$$$. The product of all the numbers in the array is $$$35$$$.</p><p>In the fourth test case, the product of the numbers in the array is $$$120$$$, which is already divisible by $$$5$$$, so no operations are needed.</p><p>In the eighth test case, we can perform two operations by choosing $$$i = 2$$$ and $$$i = 3$$$ in any order. After that, the array will be $$$a = [1, 6, 10]$$$. The product of the numbers in the array is $$$60$$$.</p></div>
