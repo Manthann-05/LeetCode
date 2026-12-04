@@ -1,0 +1,36 @@
+<h2><a href="https://codeforces.com/contest/1780/problem/B" target="_blank" rel="noopener noreferrer">1780B — GCD Partition</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1100 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1780B](https://codeforces.com/contest/1780/problem/B) |
+
+## Topics
+`brute force` `greedy` `math` `number theory`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. GCD Partition</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>While at Kira's house, Josuke saw a piece of paper on the table with a task written on it.</p><p>The task sounded as follows. There is an array $$$a$$$ of length $$$n$$$. On this array, do the following:</p><ul> <li> select an integer $$$k  \gt  1$$$; </li><li> split the array into $$$k$$$ subsegments $$$^\dagger$$$; </li><li> calculate the sum in each of $$$k$$$ subsegments and write these sums to another array $$$b$$$ (where the sum of the subsegment $$$(l, r)$$$ is $$${\sum_{j = l}^{r}a_j}$$$); </li><li> the final score of such a split will be $$$\gcd(b_1, b_2, \ldots, b_k)^\ddagger$$$. </li></ul><p>The task is to find such a partition that the score is <span class="tex-font-style-bf">maximum possible</span>. Josuke is interested in this task but is not strong in computer science. Help him to find the maximum possible score.</p><p>$$$^\dagger$$$ A division of an array into $$$k$$$ subsegments is $$$k$$$ pairs of numbers $$$(l_1, r_1), (l_2, r_2), \ldots, (l_k, r_k)$$$ such that $$$l_i \le r_i$$$ and for every $$$1 \le j \le k - 1$$$ $$$l_{j + 1} = r_j + 1$$$, also $$$l_1 = 1$$$ and $$$r_k = n$$$. These pairs represent the subsegments.</p><p>$$$^\ddagger$$$ $$$\gcd(b_1, b_2, \ldots, b_k)$$$ stands for the <a href="https://en.wikipedia.org/wiki/Greatest_common_divisor">greatest common divisor (GCD)</a> of the array $$$b$$$.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single number $$$t$$$ ($$$1 \le t \le 10^4$$$) — the number of test cases.</p><p>For each test case, the first line contains one integer $$$n$$$ ($$$2 \le n \le 2 \cdot 10^5$$$) — the length of the array $$$a$$$.</p><p>The second line contains $$$n$$$ integers $$$a_1, a_2, a_3, \ldots, a_n$$$ ($$$1 \le a_i \le 10^9 $$$) — the array $$$a$$$ itself.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case print a single integer — the maximum score for the optimal partition.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id006828193585555548" id="id0013370765258706008" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="6
+4
+2 2 1 3
+2
+1 2
+3
+1 4 5
+6
+1 2 1 1 1 3
+10
+12 30 37 88 12 78 89 17 2 12
+6
+7 7 7 7 7 7
+" id="id006828193585555548"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2 2 1 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">1 4 5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">1 2 1 1 1 3</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">10</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">12 30 37 88 12 78 89 17 2 12</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">7 7 7 7 7 7</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id002518678630223393" id="id0007731283793022004" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id002518678630223393">4
+1
+5
+3
+1
+21
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, you can choose $$$k = 2$$$ and split the array into subsegments $$$(1, 2)$$$ and $$$(3, 4)$$$.</p><p>Then the score of such a partition will be equal to $$$\gcd(a_1 + a_2, a_3 + a_4) = \gcd(2 + 2, 1 + 3) = \gcd(4, 4) = 4$$$.</p><p>In the fourth test case, you can choose $$$k = 3$$$ and split the array into subsegments $$$(1, 2), (3, 5), (6, 6)$$$.</p><p>The split score is $$$\gcd(1 + 2, 1 + 1 + 1, 3) = 3$$$.</p></div>
