@@ -1,0 +1,17 @@
+<h2><a href="https://codeforces.com/contest/281/problem/A" target="_blank" rel="noopener noreferrer">281A — Word Capitalization</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 281A](https://codeforces.com/contest/281/problem/A) |
+
+## Topics
+`implementation` `strings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Word Capitalization</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" style="font-weight: bold" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>stdin</div><div class="output-file output-standard" style="font-weight: bold" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>stdout</div></div><div bis_skin_checked="1"><p>Capitalization is writing a word with its first letter as a capital letter. Your task is to capitalize the given word.</p><p>Note, that during capitalization all the letters except the first one remains unchanged.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>A single line contains a non-empty word. This word consists of lowercase and uppercase English letters. The length of the word will not exceed <span class="tex-span">10<sup class="upper-index">3</sup></span>.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>Output the given word after capitalization.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Examples</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id009143518228415735" id="id008039327991727728" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id009143518228415735">ApPLe<br></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id008722132788667654" id="id002101055676254815" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id008722132788667654">ApPLe<br></pre></div><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id006267010360467576" id="id006667586758103048" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id006267010360467576">konjac<br></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0037899198616004415" id="id0030392367230754436" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0037899198616004415">Konjac<br></pre></div></div></div>
