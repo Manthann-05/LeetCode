@@ -1,0 +1,26 @@
+<h2><a href="https://codeforces.com/contest/1814/problem/A" target="_blank" rel="noopener noreferrer">1814A — Coins</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++17 (GCC 7-32) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1814A](https://codeforces.com/contest/1814/problem/A) |
+
+## Topics
+`implementation` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Coins</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>In Berland, there are two types of coins, having denominations of $$$2$$$ and $$$k$$$ burles.</p><p>Your task is to determine whether it is possible to represent $$$n$$$ burles in coins, i. e. whether there exist non-negative integers $$$x$$$ and $$$y$$$ such that $$$2 \cdot x + k \cdot y = n$$$.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \le t \le 10^4$$$) — the number of test cases.</p><p>The only line of each test case contains two integers $$$n$$$ and $$$k$$$ ($$$1 \le k \le n \le 10^{18}$$$; $$$k \ne 2$$$).</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print <span class="tex-font-style-tt">YES</span> if it is possible to represent $$$n$$$ burles in coins; otherwise, print <span class="tex-font-style-tt">NO</span>. You may print each letter in any case (<span class="tex-font-style-tt">YES</span>, <span class="tex-font-style-tt">yes</span>, <span class="tex-font-style-tt">Yes</span> will all be recognized as positive answer, <span class="tex-font-style-tt">NO</span>, <span class="tex-font-style-tt">no</span> and <span class="tex-font-style-tt">nO</span> will all be recognized as negative answer).</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0023058213785815895" id="id0029307778495463466" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="4
+5 3
+6 1
+7 4
+8 8
+" id="id0023058213785815895"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">5 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">6 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">7 4</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">8 8</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0023194876736586734" id="id007776090708051291" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0023194876736586734">YES
+YES
+NO
+YES
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, you can take one coin with denomination $$$2$$$ and one coin with denomination $$$k = 3$$$.</p><p>In the second test case, you can take three coins with denomination $$$2$$$. Alternatively, you can take six coins with denomination $$$k = 1$$$.</p><p>In the third test case, there is no way to represent $$$7$$$ burles.</p><p>In the fourth test case, you can take one coin with denomination $$$k = 8$$$.</p></div>
