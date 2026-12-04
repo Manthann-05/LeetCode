@@ -1,0 +1,33 @@
+<h2><a href="https://codeforces.com/contest/2244/problem/A" target="_blank" rel="noopener noreferrer">2244A — Iskander and Drawings</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2244A](https://codeforces.com/contest/2244/problem/A) |
+
+## Topics
+`dp` `games` `greedy` `strings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Iskander and Drawings</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>During a geometry lesson, Iskander got very bored, so he decided to draw in Yura's notebook. To do this, he took a row and drew horizontal lines on it. Some lines are long, some are short, and some parts of the page remain empty.</p><p>The page is represented by a string $$$s$$$, where the character '*' denotes an empty part of the paper, and the character '#' denotes one centimeter of a drawn line. A continuous sequence of '#' characters forms a single line.</p><p>Yura decided to erase all the lines and made Iskander help him: they will erase one of the lines from both ends simultaneously.</p><ul> <li> Each second, Iskander erases $$$1$$$ centimeter from the right end of the line, and Yura erases $$$1$$$ centimeter from the left end. </li><li> If the current length of the line is $$$1$$$ or $$$2$$$ centimeters, then in the next second it is erased completely, and the process ends. </li></ul><p>Yura wants to choose a line so that, together with Iskander, they erase it for as long as possible. Help him determine this maximum time. If there are no lines on the page, the answer is $$$0$$$ seconds.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \le t \le 2500$$$) — the number of test cases.</p><p>The first line of each test case contains an integer $$$n$$$ ($$$1 \le n \le 10$$$) — the length of the string $$$s$$$.</p><p>The second line of each test case contains a string $$$s$$$ of length $$$n$$$, consisting of characters '#' and '*'.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output a single integer — the maximum time required to erase a line.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id005635133869289519" id="id007752940184351359" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="5
+7
+#*##*##
+8
+########
+8
+********
+8
+#*****##
+6
+*#####
+" id="id005635133869289519"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">#*##*##</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">8</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">########</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">8</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">********</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">8</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">#*****##</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">*#####</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id008684610420749419" id="id007375376258401835" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="1
+4
+0
+1
+3
+" id="id008684610420749419"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">0</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">3</div></pre></div></div></div>
