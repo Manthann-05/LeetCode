@@ -1,0 +1,28 @@
+<h2><a href="https://codeforces.com/contest/2123/problem/A" target="_blank" rel="noopener noreferrer">2123A — Blackboard Game</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2123A](https://codeforces.com/contest/2123/problem/A) |
+
+## Topics
+`math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Blackboard Game</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>Initially, the integers from $$$0$$$ to $$$n-1$$$ are written on a blackboard.</p><p>In one round, </p><ul> <li> Alice chooses an integer $$$a$$$ on the blackboard and erases it; </li><li> then Bob chooses an integer $$$b$$$ on the blackboard such that $$$a+b \equiv 3 \pmod 4$$$$$$^{\text{∗}}$$$ and erases it. </li></ul><p>Rounds take place in succession until a player is unable to make a move — the first player who is unable to make a move loses. Determine who wins with optimal play. </p><div class="statement-footnote" bis_skin_checked="1"><p>$$$^{\text{∗}}$$$We define that $$$x\equiv y\pmod m$$$ whenever $$$x-y$$$ is an integer multiple of $$$m$$$.</p></div></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains an integer $$$t$$$ ($$$1 \leq t \leq 100$$$)  — the number of test cases.</p><p>The only line of each test case contains an integer $$$n$$$ ($$$1\leq n \leq 100$$$) — the number of integers written on the blackboard.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output on a single line "<span class="tex-font-style-tt">Alice</span>" if Alice wins with optimal play, and "<span class="tex-font-style-tt">Bob</span>" if Bob wins with optimal play.</p><p>You can output the answer in any case (upper or lower). For example, the strings "<span class="tex-font-style-tt">aLiCe</span>", "<span class="tex-font-style-tt">alice</span>", "<span class="tex-font-style-tt">ALICE</span>", and "<span class="tex-font-style-tt">alICE</span>" will be recognized as "<span class="tex-font-style-tt">Alice</span>".</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id005543659235651316" id="id0013383643851234617" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="5
+2
+4
+5
+7
+100
+" id="id005543659235651316"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">100</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id003749629654305191" id="id00572515328949331" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id003749629654305191">Alice
+Bob
+Alice
+Alice
+Bob
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first sample, suppose Alice chooses $$$0$$$, then Bob cannot choose any number so Alice wins immediately.</p><p>In the second sample, suppose Alice chooses $$$0$$$, then Bob can choose $$$3$$$. Then suppose Alice chooses $$$2$$$, then Bob can choose $$$1$$$. Then Alice has no numbers remaining, so Bob wins.</p></div>
