@@ -1,0 +1,54 @@
+<h2><a href="https://codeforces.com/contest/2254/problem/C1" target="_blank" rel="noopener noreferrer">2254C1 — Marenol (easy version)</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1000 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2254C1](https://codeforces.com/contest/2254/problem/C1) |
+
+## Topics
+`greedy`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">C1. Marenol (easy version)</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p><span class="tex-font-style-bf">This is the easy version of the problem. In this version, you are only asked to determine whether string $$$a$$$ can be transformed into string $$$b$$$.</span></p><p>Yousef has given you two binary strings, $$$a$$$ and $$$b$$$, of the same length $$$n$$$.</p><p>You are allowed to perform any of the following operations: </p><ul> <li> Choose a substring$$$^{\text{∗}}$$$ in $$$a$$$ equal to $$$\texttt{001}$$$ and replace it with $$$\texttt{100}$$$, or vice versa (i.e., $$$\texttt{001} \rightarrow \texttt{100}$$$ or $$$\texttt{100} \rightarrow \texttt {001}$$$). </li><li> Choose a substring in $$$a$$$ equal to $$$\texttt{110}$$$ and replace it with $$$\texttt{011}$$$, or vice versa (i.e., $$$\texttt{011} \rightarrow \texttt{110}$$$ or $$$\texttt{110} \rightarrow \texttt {011}$$$). </li></ul><p>Your task is to determine whether it is possible to transform string $$$a$$$ into string $$$b$$$ using a finite number of operations.</p><div class="statement-footnote" bis_skin_checked="1"><p>$$$^{\text{∗}}$$$A string $$$a$$$ is a substring of a string $$$b$$$ if $$$a$$$ can be obtained from $$$b$$$ by deletion of several (possibly zero or all) characters from the beginning and several (possibly zero or all) characters from the end.</p></div></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \le t \le 10^4$$$) — the number of test cases.</p><p>The first line of each test case contains a single integer $$$n$$$ ($$$1 \le n \le 2 \cdot 10^5$$$) — the length of each string.</p><p>The second line of each test case contains a binary string $$$a$$$ ($$$|a| = n$$$), consisting of only characters $$$\texttt{0}$$$ and/or $$$\texttt{1}$$$.</p><p>The third line of each test case contains a binary string $$$b$$$ ($$$|b| = n$$$), consisting of only characters $$$\texttt{0}$$$ and/or $$$\texttt{1}$$$.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output "<span class="tex-font-style-tt">YES</span>" if the string $$$a$$$ can be transformed into string $$$b$$$ using a finite number of operations, and "<span class="tex-font-style-tt">NO</span>" otherwise.</p><p>You can output the answer in any case (upper or lower). For example, the strings "<span class="tex-font-style-tt">yEs</span>", "<span class="tex-font-style-tt">yes</span>", "<span class="tex-font-style-tt">Yes</span>", and "<span class="tex-font-style-tt">YES</span>" will be recognized as positive responses.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0005656105063489725" id="id00049466667566150146" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="9
+1
+0
+0
+2
+01
+10
+3
+001
+100
+4
+1010
+0101
+4
+1100
+1000
+5
+01001
+10010
+6
+110000
+000011
+6
+111000
+000111
+7
+1001100
+0000111
+" id="id0005656105063489725"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">9</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">0</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">0</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">01</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">10</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">001</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">100</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">1010</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">0101</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">1100</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">1000</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">01001</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">10010</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">110000</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">000011</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">111000</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">000111</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">1001100</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">0000111</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id005030696470263986" id="id009371291717112394" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="YES
+NO
+YES
+NO
+NO
+YES
+YES
+NO
+YES
+" id="id005030696470263986"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">YES</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">NO</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">YES</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">NO</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">NO</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">YES</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">YES</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">NO</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">YES</div></pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, it already holds that $$$a = b$$$. Therefore, the answer is <span class="tex-font-style-tt">YES</span>.</p><p>In the second test case, we cannot perform any operation. Since $$$a \neq b$$$, the answer is <span class="tex-font-style-tt">NO</span>.</p><p>In the third test case, we can choose the substring $$$a[1, 3] = \texttt{001}$$$ and replace it with $$$\texttt{100}$$$, making $$$a = b$$$. Therefore, the answer is <span class="tex-font-style-tt">YES</span>.</p><p>In the seventh test case, we can do the following in order: </p><ul> <li> $$$\texttt{1}$$$$$${\color{blue}{\texttt{100}}}$$$$$$\texttt{00}$$$ $$$\rightarrow$$$ $$$\texttt{1}$$$$$${\color{blue}{\texttt{001}}}$$$$$$\texttt{00}$$$ </li><li> $$$\texttt{100}$$$$$${\color{blue}{\texttt{100}}}$$$ $$$\rightarrow$$$ $$$\texttt{100}$$$$$${\color{blue}{\texttt{001}}}$$$ </li><li> $$${\color{blue}{\texttt{100}}}$$$$$$\texttt{001}$$$ $$$\rightarrow$$$ $$${\color{blue}{\texttt{001}}}$$$$$$\texttt{001}$$$ </li><li> $$$\texttt{00}$$$$$${\color{blue}{\texttt{100}}}$$$$$$\texttt{1}$$$ $$$\rightarrow$$$ $$$\texttt{00}$$$$$${\color{blue}{\texttt{001}}}$$$$$$\texttt{1}$$$ </li></ul><p>Therefore, the answer is <span class="tex-font-style-tt">YES</span>.</p></div>
