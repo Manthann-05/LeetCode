@@ -1,0 +1,42 @@
+<h2><a href="https://codeforces.com/contest/1807/problem/D" target="_blank" rel="noopener noreferrer">1807D — Odd Queries</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 900 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1807D](https://codeforces.com/contest/1807/problem/D) |
+
+## Topics
+`data structures` `implementation`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">D. Odd Queries</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You have an array $$$a_1, a_2, \dots, a_n$$$. Answer $$$q$$$ queries of the following form: </p><ul> <li> If we change all elements in the range $$$a_l, a_{l+1}, \dots, a_r$$$ of the array to $$$k$$$, will the sum of the entire array be odd? </li></ul> Note that queries are <span class="tex-font-style-bf">independent</span> and do not affect future queries.</div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1 \le t \le 10^4$$$). The description of the test cases follows.</p><p>The first line of each test case consists of $$$2$$$ integers $$$n$$$ and $$$q$$$ ($$$1 \le n \le 2 \cdot 10^5$$$; $$$1 \le q \le 2 \cdot 10^5$$$) — the length of the array and the number of queries.</p><p>The second line of each test case consists of $$$n$$$ integers $$$a_i$$$ ($$$1 \le a_i \le 10^9$$$) — the array $$$a$$$.</p><p>The next $$$q$$$ lines of each test case consists of $$$3$$$ integers $$$l,r,k$$$ ($$$1 \le l \le r \le n$$$; $$$1 \le k \le 10^9$$$) — the queries.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases doesn't exceed $$$2 \cdot 10^5$$$, and the sum of $$$q$$$ doesn't exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each query, output "<span class="tex-font-style-tt">YES</span>" if the sum of the entire array becomes odd, and "<span class="tex-font-style-tt">NO</span>" otherwise.</p><p>You can output the answer in any case (upper or lower). For example, the strings "<span class="tex-font-style-tt">yEs</span>", "<span class="tex-font-style-tt">yes</span>", "<span class="tex-font-style-tt">Yes</span>", and "<span class="tex-font-style-tt">YES</span>" will be recognized as positive responses.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0014070172492391841" id="id007462059844704552" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="2
+5 5
+2 2 1 3 2
+2 3 3
+2 3 4
+1 5 5
+1 4 9
+2 4 3
+10 5
+1 1 1 1 1 1 1 1 1 1
+3 8 13
+2 5 10
+3 8 10
+1 10 2
+1 9 100
+" id="id0014070172492391841"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">5 5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2 2 1 3 2</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2 3 3</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2 3 4</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 5 5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 4 9</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2 4 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">10 5</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 1 1 1 1 1 1 1 1 1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">3 8 13</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2 5 10</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">3 8 10</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 10 2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 9 100</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id00005976945778867648" id="id007688130347319989" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id00005976945778867648">YES
+YES
+YES
+NO
+YES
+NO
+NO
+NO
+NO
+YES
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>For the first test case: </p><ul> <li> If the elements in the range $$$(2, 3)$$$ would get set to $$$3$$$ the array would become $$$\{2, 3, 3, 3, 2\}$$$, the sum would be $$$2+3+3+3+2 = 13$$$ which is odd, so the answer is "<span class="tex-font-style-tt">YES</span>".</li><li> If the elements in the range $$$(2, 3)$$$ would get set to $$$4$$$ the array would become $$$\{2, 4, 4, 3, 2\}$$$, the sum would be $$$2+4+4+3+2 = 15$$$ which is odd, so the answer is "<span class="tex-font-style-tt">YES</span>".</li><li> If the elements in the range $$$(1, 5)$$$ would get set to $$$5$$$ the array would become $$$\{5, 5, 5, 5, 5\}$$$, the sum would be $$$5+5+5+5+5 = 25$$$ which is odd, so the answer is "<span class="tex-font-style-tt">YES</span>".</li><li> If the elements in the range $$$(1, 4)$$$ would get set to $$$9$$$ the array would become $$$\{9, 9, 9, 9, 2\}$$$, the sum would be $$$9+9+9+9+2 = 38$$$ which is even, so the answer is "<span class="tex-font-style-tt">NO</span>".</li><li> If the elements in the range $$$(2, 4)$$$ would get set to $$$3$$$ the array would become $$$\{2, 3, 3, 3, 2\}$$$, the sum would be $$$2+3+3+3+2 = 13$$$ which is odd, so the answer is "<span class="tex-font-style-tt">YES</span>". </li></ul></div>
