@@ -1,0 +1,32 @@
+<h2><a href="https://codeforces.com/contest/1808/problem/B" target="_blank" rel="noopener noreferrer">1808B — Playing in a Casino</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1200 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1808B](https://codeforces.com/contest/1808/problem/B) |
+
+## Topics
+`math` `sortings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. Playing in a Casino</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><center> <img class="tex-graphics" height="189px" src="https://espresso.codeforces.com/39aaedd509046ad98511f0817fc7b2e985487828.png" style="max-width: 100.0%;max-height: 100.0%;"> </center><p>Galaxy Luck, a well-known casino in the entire solar system, introduces a new card game.</p><p>In this game, there is a deck that consists of $$$n$$$ cards. Each card has $$$m$$$ numbers written on it. Each of the $$$n$$$ players receives exactly one card from the deck.</p><p>Then all players play with each other in pairs, and each pair of players plays exactly once. Thus, if there are, for example, four players in total, then six games are played: the first against the second, the first against the third, the first against the fourth, the second against the third, the second against the fourth and the third against the fourth.</p><p>Each of these games determines the winner in some way, but the rules are quite complicated, so we will not describe them here. All that matters is how many chips are paid out to the winner. Let the first player's card have the numbers $$$a_1, a_2, \dots, a_m$$$, and the second player's card — $$$b_1, b_2, \dots, b_m$$$. Then the winner of the game gets $$$|a_1 - b_1| + |a_2 - b_2| + \dots + |a_m - b_m|$$$ chips from the total pot, where $$$|x|$$$ denotes the absolute value of $$$x$$$.</p><p>To determine the size of the total pot, it is necessary to calculate the winners' total winnings for all games. Since there can be many cards in a deck and many players, you have been assigned to write a program that does all the necessary calculations.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test consists of several test cases. The first line contains one integer $$$t$$$ ($$$1 \le t \le 1000$$$) — the number of test cases. The description of the test cases follows.</p><p>The first line of each test case contains two integers $$$n$$$ and $$$m$$$ ($$$1 \le n \cdot m \le 3\cdot 10^5$$$) — the number of cards in the deck and the count of numbers on the one card.</p><p>Each of the following $$$n$$$ lines of the test case set contains $$$m$$$ integers $$$c_{i,j}$$$ ($$$1 \le c_{i,j} \le 10^6$$$) — a description of the $$$i$$$-th card.</p><p>It is guaranteed that the total $$$n \cdot m$$$ in all tests does not exceed $$$3 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print one number — the total amount of winnings from all games.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id007966077480547842" id="id00022439708621452503" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="3
+3 5
+1 4 2 8 5
+7 9 2 1 4
+3 8 5 3 1
+1 4
+4 15 1 10
+4 3
+1 2 3
+3 2 1
+1 2 1
+4 2 7
+" id="id007966077480547842"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3 5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 4 2 8 5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">7 9 2 1 4</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3 8 5 3 1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 4</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">4 15 1 10</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">4 3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">1 2 3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3 2 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">1 2 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">4 2 7</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0011321411480310062" id="id00007594342339537596" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0011321411480310062">50
+0
+31
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>Consider the first test case.</p><p>In the game between the first and second player, the winner receives $$$|1-7| + |4-9| + |2-2| + |8-1| + |5-4| = 19$$$ chips.</p><p>In the game between the first and third player, the winner receives $$$|1-3| + |4-8| + |2-5| + |8-3| + |5-1| = 18$$$ in chips.</p><p>In the game between the second and third player, the winner receives $$$|7-3| + |9-8| + |2-5| + |1-3| + |4-1| = 13$$$ chips.</p><p>The total is $$$19 + 18 + 13 = 50$$$ chips.</p></div>
