@@ -1,0 +1,45 @@
+<h2><a href="https://codeforces.com/contest/2254/problem/B" target="_blank" rel="noopener noreferrer">2254B — Evanescent</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 900 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2254B](https://codeforces.com/contest/2254/problem/B) |
+
+## Topics
+`implementation` `strings` `two pointers`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. Evanescent</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>Let $$$f(s)$$$ be the compressed version of a string $$$s$$$, formed by replacing every maximal contiguous block of identical characters with a single copy of that character. For example, $$$f($$$"<span class="tex-font-style-tt">aabbcc</span>"$$$) \ = \ $$$"<span class="tex-font-style-tt">abc</span>".</p><p>Let $$$|s|$$$ denote the length of a string $$$s$$$. Following this, $$$|f(s)|$$$ denotes the length of the compressed string. For example:</p><ul> <li> $$$|f($$$"<span class="tex-font-style-tt">aabbcc</span>"$$$)| =$$$ $$$|$$$"<span class="tex-font-style-tt">abc</span>"$$$|$$$ $$$ = 3$$$ </li><li> If the string is empty, its length is $$$0$$$. </li></ul><p>Yousef has given you a string $$$s$$$ consisting of $$$n$$$ lowercase Latin letters. You must delete <span class="tex-font-style-bf">exactly</span> one character $$$s_i$$$ ($$$2 \le i \le n - 1$$$) to form a new string $$$s'$$$, and then find the minimum possible value of $$$|f(s')|$$$.</p><p>Note that you <span class="tex-font-style-bf">cannot</span> delete $$$s_1$$$ or $$$s_n$$$.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains an integer $$$t$$$ ($$$1 \le t \le 10^4$$$) — the number of test cases.</p><p>The first line of each test case contains an integer $$$n$$$ ($$$3 \le n \le 2 \cdot 10^5$$$) — the length of the string.</p><p>The second line of each test case contains a string $$$s$$$ ($$$|s| = n$$$), consisting of lowercase Latin letters.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output a single integer — the minimum possible length of the resulting compressed string after deleting one character.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id004458407020221171" id="id007691258789987427" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="9
+3
+abb
+3
+aab
+3
+abc
+4
+abaa
+4
+abba
+5
+eeeee
+6
+yyssee
+7
+abacaba
+18
+goodluckandhavefun
+" id="id004458407020221171"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">9</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">abb</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">aab</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">abc</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">abaa</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">abba</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">eeeee</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">yyssee</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">abacaba</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">18</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">goodluckandhavefun</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id009368655023768188" id="id006656734627654209" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="2
+2
+2
+1
+3
+1
+3
+5
+16
+" id="id009368655023768188"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-8" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-9" bis_skin_checked="1">16</div></pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, we can only delete the character $$$s_2 = $$$ '<span class="tex-font-style-tt">b</span>', producing a string $$$s' = $$$ "<span class="tex-font-style-tt">ab</span>", with $$$|f(s')| = 2$$$. Therefore, $$$2$$$ is the minimum length achievable.</p><p>In the fourth test case, we can delete the character $$$s_2 = $$$ '<span class="tex-font-style-tt">b</span>'. The resulting string is $$$s' = $$$ "<span class="tex-font-style-tt">aaa</span>" with $$$f(s') = $$$  "<span class="tex-font-style-tt">a</span>", so $$$|f(s')| = 1$$$.</p><p>In the sixth test case, deleting any valid character results in $$$f(s') = $$$  "<span class="tex-font-style-tt">e</span>" and $$$|f(s')| = 1$$$.</p><p>In the eighth test case, we can delete the character $$$s_4 = $$$ '<span class="tex-font-style-tt">c</span>'. The resulting string is $$$s' = $$$ "<span class="tex-font-style-tt">abaaba</span>" with $$$f(s') = $$$ "<span class="tex-font-style-tt">ababa</span>" and $$$|f(s')| = 5$$$.</p></div>
