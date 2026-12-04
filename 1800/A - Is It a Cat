@@ -1,39 +1,30 @@
-<h2><a href="https://codeforces.com/contest/1800/problem/A" target="_blank" rel="noopener noreferrer">1800A — Is It a Cat?</a></h2>
-
-| | |
-|---|---|
-| **Difficulty** | 800 |
-| **Language** | C++17 (GCC 7-32) |
-| **Verdict** | ✅ Accepted |
-| **Problem Link** | [Codeforces 1800A](https://codeforces.com/contest/1800/problem/A) |
-
-## Topics
-`implementation` `strings`
-
----
-
-## Problem Statement
-
-<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Is It a Cat?</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You were walking down the street and heard a sound. The sound was described by the string $$$s$$$ consisting of lowercase and uppercase Latin characters. Now you want to find out if the sound was a cat meowing.</p><p>For the sound to be a meowing, the string can only contain the letters '<span class="tex-font-style-tt">m</span>', '<span class="tex-font-style-tt">e</span>', '<span class="tex-font-style-tt">o</span>' and '<span class="tex-font-style-tt">w</span>', in either uppercase or lowercase. Also: </p><ul> <li> string must start with non-empty sequence consisting only of characters '<span class="tex-font-style-tt">m</span>' or '<span class="tex-font-style-tt">M</span>' </li><li> it must be immediately followed by non-empty sequence consisting only of characters '<span class="tex-font-style-tt">e</span>' or '<span class="tex-font-style-tt">E</span>' </li><li> it must be immediately followed by non-empty sequence consisting only of characters '<span class="tex-font-style-tt">o</span>' or '<span class="tex-font-style-tt">O</span>' </li><li> it must be immediately followed by non-empty sequence consisting only of characters '<span class="tex-font-style-tt">w</span>' or '<span class="tex-font-style-tt">W</span>', this sequence ends the string, after it immediately comes the string end </li></ul><p>For example, strings "<span class="tex-font-style-tt">meow</span>", "<span class="tex-font-style-tt">mmmEeOWww</span>", "<span class="tex-font-style-tt">MeOooOw</span>" describe a meowing, but strings "<span class="tex-font-style-tt">Mweo</span>", "<span class="tex-font-style-tt">MeO</span>", "<span class="tex-font-style-tt">moew</span>", "<span class="tex-font-style-tt">MmEW</span>", "<span class="tex-font-style-tt">meowmeow</span>" do not.</p><p>Determine whether the sound you heard was a cat meowing or something else.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line of input data contains a single integer $$$t$$$ ($$$1 \le t \le 10^4$$$) — the number of test cases.</p><p>The description of the test cases follows.</p><p>The first line of each test case contains an integer $$$n$$$ ($$$1 \le n \le 50$$$) — the length of the string describing the sound.</p><p>The second line of each test case contains a string $$$s$$$ of $$$n$$$ characters. The string describes the sound you heard and consists only of lowercase and uppercase Latin letters. </p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output on a separate line: </p><ul> <li> <span class="tex-font-style-tt">YES</span> if the sound was a cat meowing; </li><li> <span class="tex-font-style-tt">NO</span> otherwise. </li></ul><p>You can output <span class="tex-font-style-tt">YES</span> and <span class="tex-font-style-tt">NO</span> in any case (for example, strings <span class="tex-font-style-tt">yEs</span>, <span class="tex-font-style-tt">yes</span>, <span class="tex-font-style-tt">Yes</span> and <span class="tex-font-style-tt">YES</span> will be recognized as positive response).</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0007206188999586427" id="id008724116750645746" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="7
-4
-meOw
-14
-mMmeoOoWWWwwwW
-3
-mew
-7
-MmeEeUw
-4
-MEOW
-6
-MmyaVW
-5
-meowA
-" id="id0007206188999586427"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">meOw</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">14</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">mMmeoOoWWWwwwW</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">mew</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">MmeEeUw</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">MEOW</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">MmyaVW</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">meowA</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id005992218373349952" id="id001487807810585965" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id005992218373349952">YES
-YES
-NO
-NO
-YES
-NO
-NO
-</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, the string consists of a sequence of characters '<span class="tex-font-style-tt">m</span>', '<span class="tex-font-style-tt">e</span>', '<span class="tex-font-style-tt">O</span>', '<span class="tex-font-style-tt">w</span>', which satisfies the definition of meowing.</p><p>In the second test case, the string consists of a sequence of $$$3$$$ characters '<span class="tex-font-style-tt">m</span>' and '<span class="tex-font-style-tt">M</span>', one '<span class="tex-font-style-tt">e</span>', a sequence of $$$3$$$ characters '<span class="tex-font-style-tt">o</span>' and '<span class="tex-font-style-tt">O</span>' and a sequence of $$$7$$$ characters '<span class="tex-font-style-tt">w</span>' and '<span class="tex-font-style-tt">W</span>', which satisfies the definition of meowing.</p><p>In the third test case, the string does not describe a meowing because it lacks a sequence of '<span class="tex-font-style-tt">o</span>' or '<span class="tex-font-style-tt">O</span>' characters between '<span class="tex-font-style-tt">e</span>' and '<span class="tex-font-style-tt">w</span>'.</p><p>In the fourth test case, the string contains the character '<span class="tex-font-style-tt">U</span>', so it does not describe a meowing.</p></div>
+#include <bits/stdc++.h>
+using namespace std;
+ 
+int main() {
+    int t;
+    cin >> t;
+    while (t--) {
+        int n;
+        string s;
+        cin >> n >> s;
+ 
+        for (char &c : s)
+            c = tolower(c);
+ 
+        string filtered;
+        filtered += s[0];
+        for (int i = 1; i < n; ++i) {
+            if (s[i] != s[i - 1]) {
+                filtered += s[i];
+            }
+        }
+ 
+        if (filtered == "meow")
+            cout << "YES" << endl;
+        else
+            cout << "NO" << endl;
+    }
+ 
+    return 0;
+}
