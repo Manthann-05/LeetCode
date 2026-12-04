@@ -1,0 +1,37 @@
+<h2><a href="https://codeforces.com/contest/1659/problem/A" target="_blank" rel="noopener noreferrer">1659A — Red Versus Blue</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1000 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1659A](https://codeforces.com/contest/1659/problem/A) |
+
+## Topics
+`constructive algorithms` `greedy` `implementation` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Red Versus Blue</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>Team Red and Team Blue competed in a competitive FPS. Their match was streamed around the world. They played a series of $$$n$$$ matches.</p><p>In the end, it turned out Team Red won $$$r$$$ times and Team Blue won $$$b$$$ times. Team Blue was less skilled than Team Red, so $$$b$$$ was <span class="tex-font-style-bf">strictly less</span> than $$$r$$$.</p><p>You missed the stream since you overslept, but you think that the match must have been neck and neck since so many people watched it. So you imagine a string of length $$$n$$$ where the $$$i$$$-th character denotes who won the $$$i$$$-th match  — it is <span class="tex-font-style-tt">R</span> if Team Red won or <span class="tex-font-style-tt">B</span> if Team Blue won. You imagine the string was such that the <span class="tex-font-style-bf">maximum</span> number of times a team <span class="tex-font-style-bf">won in a row</span> was <span class="tex-font-style-bf">as small as possible</span>. For example, in the series of matches <span class="tex-font-style-tt">RBBRRRB</span>, Team Red won $$$3$$$ times in a row, which is the maximum.</p><p>You must find a string satisfying the above conditions. If there are multiple answers, print any.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \le t \le 1000$$$)  — the number of test cases.</p><p>Each test case has a single line containing three integers $$$n$$$, $$$r$$$, and $$$b$$$ ($$$3 \leq n \leq 100$$$; $$$1 \leq b  \lt  r \leq n$$$, $$$r+b=n$$$).</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, output a single line containing a string satisfying the given conditions. If there are multiple answers, print any.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Examples</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id008886830613552731" id="id003634850646855562" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="3
+7 4 3
+6 5 1
+19 13 6
+" id="id008886830613552731"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">7 4 3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">6 5 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">19 13 6</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id004337245093740767" id="id00840386697432112" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id004337245093740767">RBRBRBR
+RRRBRR
+RRBRRBRRBRRBRRBRRBR
+</pre></div><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id005780567713481697" id="id0028936428233969114" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="6
+3 2 1
+10 6 4
+11 6 5
+10 9 1
+10 8 2
+11 9 2
+" id="id005780567713481697"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3 2 1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">10 6 4</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">11 6 5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">10 9 1</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">10 8 2</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">11 9 2</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0011685761501616987" id="id00295081910471949" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0011685761501616987">RBR
+RRBRBRBRBR
+RBRBRBRBRBR
+RRRRRBRRRR
+RRRBRRRBRR
+RRRBRRRBRRR
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>The first test case of the first example gives the optimal answer for the example in the statement. The maximum number of times a team wins in a row in <span class="tex-font-style-tt">RBRBRBR</span> is $$$1$$$. We cannot minimize it any further.</p><p>The answer for the second test case of the second example is <span class="tex-font-style-tt"><span class="tex-font-style-bf"><span class="tex-font-style-underline">RR</span></span>BRBRBRBR</span>. The maximum number of times a team wins in a row is $$$2$$$, given by <span class="tex-font-style-tt">RR</span> at the beginning. We cannot minimize the answer any further.</p></div>
