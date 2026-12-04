@@ -1,0 +1,47 @@
+<h2><a href="https://codeforces.com/contest/1703/problem/E" target="_blank" rel="noopener noreferrer">1703E — Mirror Grid</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1200 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 1703E](https://codeforces.com/contest/1703/problem/E) |
+
+## Topics
+`implementation`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">E. Mirror Grid</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>You are given a square grid with $$$n$$$ rows and $$$n$$$ columns. Each cell contains either $$$0$$$ or $$$1$$$. </p><p>In an operation, you can select a cell of the grid and flip it (from $$$0 \to 1$$$ or $$$1 \to 0$$$). Find the minimum number of operations you need to obtain a square that remains the same when rotated $$$0^{\circ}$$$, $$$90^{\circ}$$$, $$$180^{\circ}$$$ and $$$270^{\circ}$$$.</p><p>The picture below shows an example of all rotations of a grid.</p><center> <img class="tex-graphics" src="https://espresso.codeforces.com/857ef282f520fd4f8bbc9dfac1bfa967975365c2.png" style="zoom: 100.0%;max-width: 100.0%;max-height: 100.0%;"> </center></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>The first line contains a single integer $$$t$$$ ($$$1 \leq t \leq 100$$$) — the number of test cases.</p><p>The first line of each test case contains a single integer $$$n$$$ ($$$1 \leq n \leq 100$$$) — the size of the grid.</p><p>Then $$$n$$$ lines follow, each with $$$n$$$ characters $$$a_{i,j}$$$ ($$$0 \leq a_{i,j} \leq 1$$$) — the number written in each cell.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case output a single integer  — the minimum number of operations needed to make the square look the same rotated $$$0^{\circ}$$$, $$$90^{\circ}$$$, $$$180^{\circ}$$$ and $$$270^{\circ}$$$.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id005703024550400541" id="id003287503106040299" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="5
+3
+010
+110
+010
+1
+0
+5
+11100
+11011
+01011
+10011
+11000
+5
+01000
+10101
+01010
+00010
+01001
+5
+11001
+00000
+11111
+10110
+01111
+" id="id005703024550400541"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">010</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">110</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">010</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">0</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">11100</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">11011</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">01011</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">10011</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">11000</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">01000</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">10101</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">01010</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">00010</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">01001</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">11001</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">00000</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">11111</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">10110</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">01111</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0048860415700354" id="id006726040383540028" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0048860415700354">1
+0
+9
+7
+6
+</pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, we can perform one operations to make the grid $$$\begin{matrix}0 & 1 & 0\\ 1 & 1 & \color{red}{1}\\ 0 & 1 & 0\end{matrix}$$$. Now, all rotations of the square are the same.</p><p>In the second test case, all rotations of the square are already the same, so we don't need any flips.</p></div>
