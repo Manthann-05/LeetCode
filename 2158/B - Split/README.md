@@ -1,0 +1,39 @@
+<h2><a href="https://codeforces.com/contest/2158/problem/B" target="_blank" rel="noopener noreferrer">2158B — Split</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 1200 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2158B](https://codeforces.com/contest/2158/problem/B) |
+
+## Topics
+`constructive algorithms` `greedy` `math`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">B. Split</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p> </p><p>You are given a sequence $$$a$$$ containing $$$2n$$$ integers. Let $$$f(b)$$$ denote the number of distinct elements with an odd number of occurrences in sequence $$$b$$$. You need to split the given array into two disjoint subsequences $$$p$$$ and $$$q$$$, each of size $$$n$$$, such that $$$f(p) + f(q)$$$ is maximized. Output the <span class="tex-font-style-bf">maximum</span> value.</p><p>A sequence $$$a$$$ is a subsequence of a sequence $$$b$$$ if $$$a$$$ can be obtained from $$$b$$$ by the deletion of several (possibly, zero or all) element from arbitrary positions. </p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1 \le t \le 10^4$$$). The description of the test cases follows. </p><p>The first line of each test case contains an integer $$$n$$$ ($$$1 \le n \le 2 \cdot 10^5$$$).</p><p>The second line contains $$$2n$$$ integers $$$a_1,a_2,\ldots,a_{2n}$$$ ($$$1 \le a_i \le 2n$$$) — the elements of sequence $$$a$$$.</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$2 \cdot 10^5$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, print one line.</p><p>You have to print the maximum value of $$$f(p) + f(q)$$$ that can be achieved.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id0025051855870564366" id="id0011115110012064144" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="7
+2
+1 2 3 4
+3
+5 5 5 5 5 5
+4
+3 3 7 6 3 7 8 7
+2
+2 2 2 2
+6
+1 2 3 4 5 4 1 4 1 5 4 6
+4
+1 2 1 2 1 2 1 2
+5
+9 9 9 7 7 7 9 7 7 7
+" id="id0025051855870564366"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">7</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 2 3 4</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">5 5 5 5 5 5</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">3 3 7 6 3 7 8 7</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">2 2 2 2</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">1 2 3 4 5 4 1 4 1 5 4 6</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">1 2 1 2 1 2 1 2</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">5</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">9 9 9 7 7 7 9 7 7 7</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id008477985033412473" id="id007441102273933455" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="4
+2
+4
+0
+8
+4
+2
+" id="id008477985033412473"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">0</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">8</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-7" bis_skin_checked="1">2</div></pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>For the first test case: </p><ul> <li> We can divide the array such that $$$p = [1, 3]$$$ and $$$q = [2, 4]$$$. </li><li> This way, $$$f(p) = 2$$$ and $$$f(q) = 2$$$ since both have two distinct elements with odd frequency. </li></ul><p>For the second test case: </p><ul> <li> We can divide the array such that $$$p = [5, 5, 5]$$$ and $$$q = [5, 5, 5]$$$. </li><li> This way, $$$f(p) = 1$$$ and $$$f(q) = 1$$$. </li></ul><p>For the fifth test case: </p><ul> <li> We can divide the array such that $$$p = [1, 2, 3, 4, 5, 6]$$$ and $$$q = [4, 1, 4, 1, 5, 4]$$$. </li><li> This way, $$$f(p) = 6$$$ and $$$f(q) = 2$$$. </li></ul></div>
