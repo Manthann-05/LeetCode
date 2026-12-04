@@ -1,0 +1,36 @@
+<h2><a href="https://codeforces.com/contest/2234/problem/A" target="_blank" rel="noopener noreferrer">2234A — Euclid, Sequence and Two Numbers</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 800 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 2234A](https://codeforces.com/contest/2234/problem/A) |
+
+## Topics
+`math` `number theory` `sortings`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Euclid, Sequence and Two Numbers</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>1 second</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>standard input</div><div class="output-file output-standard" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>standard output</div></div><div bis_skin_checked="1"><p>We define a Euclid algorithm sequence of length $$$k$$$ ($$$k \geq 2$$$) for two positive integers $$$x \geq y$$$ as the following sequence of positive integers:</p><ul><li> $$$a_1, a_2, \ldots, a_k$$$, where $$$a_1 = x$$$, $$$a_2 = y$$$, and for any $$$i$$$ ($$$1 \leq i \leq k - 2$$$), the equality $$$a_{i + 2} = (a_i \bmod a_{i + 1})$$$ holds$$$^{\text{∗}}$$$.</li></ul><p>For example, for $$$x = 13, y = 8, k = 4$$$, the corresponding Euclid algorithm sequence is $$$a = [13, 8, 5, 3]$$$. ($$$a_3 = 13 \bmod 8 = 5$$$, $$$a_4 = 8 \bmod 5 = 3$$$).</p><p>You are given a sequence $$$b_1, b_2, \ldots, b_n$$$. You need to determine whether it is possible to permute its elements so that it becomes a Euclid algorithm sequence for some two positive integers $$$x \geq y$$$.</p><div class="statement-footnote" bis_skin_checked="1"><p>$$$^{\text{∗}}$$$$$$x \bmod y$$$ denotes the remainder when $$$x$$$ is divided by $$$y$$$.</p></div></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1 \le t \le 500$$$). The description of the test cases follows.</p><p>The first line of each test case contains an integer $$$n$$$ ($$$2 \leq n \leq 100$$$) — the size of the sequence.</p><p>The second line of each test case contains $$$n$$$ integers $$$b_1, b_2, \ldots, b_n$$$ ($$$1 \leq b_i \leq 10^9$$$) — the sequence $$$b$$$.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>For each test case, if it is possible to permute the elements of sequence $$$b$$$ so that there exists a suitable pair of positive integers $$$x \geq y$$$, output $$$x, y$$$ on a separate line. Otherwise, output $$$-1$$$ on a separate line.</p><p>If there are several suitable pairs $$$x, y$$$, you may output any of them.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Example</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id008448521853072821" id="id008835605559300351" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="6
+2
+1 1
+2
+1 2
+4
+1 2 3 4
+3
+6 4 2
+4
+3 8 13 5
+3
+1 1 1
+" id="id008448521853072821"><div class="test-example-line test-example-line-even test-example-line-0" bis_skin_checked="1">6</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">1 2</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">1 2 3 4</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">6 4 2</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">3 8 13 5</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">3</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">1 1 1</div></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0094966959235437" id="id001984423289192091" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre data-content="1 1
+2 1
+-1
+6 4
+13 8
+-1
+" id="id0094966959235437"><div class="test-example-line test-example-line-odd test-example-line-1" bis_skin_checked="1">1 1</div><div class="test-example-line test-example-line-even test-example-line-2" bis_skin_checked="1">2 1</div><div class="test-example-line test-example-line-odd test-example-line-3" bis_skin_checked="1">-1</div><div class="test-example-line test-example-line-even test-example-line-4" bis_skin_checked="1">6 4</div><div class="test-example-line test-example-line-odd test-example-line-5" bis_skin_checked="1">13 8</div><div class="test-example-line test-example-line-even test-example-line-6" bis_skin_checked="1">-1</div></pre></div></div></div><div class="note" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Note</div><p>In the first test case, the pair ($$$1, 1$$$) is suitable: for $$$x = 1, y = 1, k = 2$$$, $$$a_1 = x = 1, a_2 = y = 1$$$, and the sequence $$$a = [1, 1] = b$$$ is obtained.</p><p>In the third test case, it can be shown that no suitable pair ($$$x, y$$$) exists.</p><p>In the fourth test case, the pair ($$$6, 4$$$) is suitable: for $$$x = 6, y = 4, k = 3$$$, $$$a_1 = x = 6, a_2 = y = 4, a_3 = (a_1 \bmod a_2) = (6 \bmod 4) = 2$$$, and the sequence $$$a = [6, 4, 2] = b$$$ is obtained.</p></div>
