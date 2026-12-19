@@ -1,0 +1,17 @@
+<h2><a href="https://codeforces.com/contest/474/problem/A" target="_blank" rel="noopener noreferrer">474A — Keyboard</a></h2>
+
+| | |
+|---|---|
+| **Difficulty** | 900 |
+| **Language** | C++23 (GCC 14-64, msys2) |
+| **Verdict** | ✅ Accepted |
+| **Problem Link** | [Codeforces 474A](https://codeforces.com/contest/474/problem/A) |
+
+## Topics
+`implementation`
+
+---
+
+## Problem Statement
+
+<div class="header" bis_skin_checked="1"><div class="title" bis_skin_checked="1">A. Keyboard</div><div class="time-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">time limit per test</div>2 seconds</div><div class="memory-limit" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">memory limit per test</div>256 megabytes</div><div class="input-file input-standard" style="font-weight: bold" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">input</div>stdin</div><div class="output-file output-standard" style="font-weight: bold" bis_skin_checked="1"><div class="property-title" bis_skin_checked="1">output</div>stdout</div></div><div bis_skin_checked="1"><p>Our good friend Mole is trying to code a big message. He is typing on an unusual keyboard with characters arranged in following way:</p><pre class="verbatim"><br>qwertyuiop<br>asdfghjkl;<br>zxcvbnm,./<br></pre><p>Unfortunately Mole is blind, so sometimes it is problem for him to put his hands accurately. He accidentally moved both his hands with one position to the left or to the right. That means that now he presses not a button he wants, but one neighboring button (left or right, as specified in input).</p><p>We have a sequence of characters he has typed and we want to find the original message.</p></div><div class="input-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Input</div><p>First line of the input contains one letter describing direction of shifting (<span class="tex-font-style-tt">'L'</span> or <span class="tex-font-style-tt">'R'</span> respectively for left or right).</p><p>Second line contains a sequence of characters written by Mole. The size of this sequence will be no more than <span class="tex-span">100</span>. Sequence contains only symbols that appear on Mole's keyboard. It doesn't contain spaces as there is no space on Mole's keyboard.</p><p>It is guaranteed that even though Mole hands are moved, he is still pressing buttons on keyboard and not hitting outside it.</p></div><div class="output-specification" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Output</div><p>Print a line that contains the original message.</p></div><div class="sample-tests" bis_skin_checked="1"><div class="section-title" bis_skin_checked="1">Examples</div><div class="sample-test" bis_skin_checked="1"><div class="input" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Input<div title="Copy" data-clipboard-target="#id008345160920692455" id="id0024353605313336335" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id008345160920692455">R<br>s;;upimrrfod;pbr<br></pre></div><div class="output" bis_skin_checked="1"><div class="title" bis_skin_checked="1">Output<div title="Copy" data-clipboard-target="#id0006005161949346327" id="id003349085821733052" class="input-output-copier" bis_skin_checked="1">Copy</div></div><pre id="id0006005161949346327">allyouneedislove<br></pre></div></div></div>
