@@ -1,16 +1,10 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
  
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
- 
-    long long k, n, w;
-    cin >> k >> n >> w;
- 
-    long long total = k * w * (w + 1) / 2;
-    cout << max(0LL, total - n) << '
-';
- 
+	int k, n, w;
+	cin>>k>>n>>w;
+	cout << ((k*w*(1+w)/2 > n) ? k*w*(1+w)/2-n : 0) << "
+";
     return 0;
 }
