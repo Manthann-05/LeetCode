@@ -6,14 +6,14 @@
 
 | Total Problems | Topics |
 |---|---|
-| 254 | 26 |
+| 255 | 26 |
 
 ---
 
 ## 📂 Topic-Wise Problems
 
 - [*special](#special) (2)
-- [Uncategorized](#uncategorized) (5)
+- [Uncategorized](#uncategorized) (6)
 - [binary search](#binary-search) (9)
 - [bitmasks](#bitmasks) (13)
 - [brute force](#brute-force) (47)
@@ -57,6 +57,7 @@
 | 2295C | [Tedious Problem](https://codeforces.com/contest/2295/problem/C) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2295/C%20-%20Tedious%20Problem/solution.cpp) |
 | 2297A | [Insert a Number](https://codeforces.com/contest/2297/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2297/A%20-%20Insert%20a%20Number/solution.cpp) |
 | 2297B | [Cut by GCD](https://codeforces.com/contest/2297/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2297/B%20-%20Cut%20by%20GCD/solution.cpp) |
+| 2304B | [The Last Piece](https://codeforces.com/contest/2304/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2304/B%20-%20The%20Last%20Piece/solution.cpp) |
 
 ### binary search
 
