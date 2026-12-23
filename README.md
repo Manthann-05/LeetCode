@@ -6,7 +6,7 @@
 
 | Total Problems | Topics |
 |---|---|
-| 255 | 26 |
+| 256 | 26 |
 
 ---
 
@@ -18,7 +18,7 @@
 - [bitmasks](#bitmasks) (13)
 - [brute force](#brute-force) (47)
 - [combinatorics](#combinatorics) (2)
-- [constructive algorithms](#constructive-algorithms) (42)
+- [constructive algorithms](#constructive-algorithms) (43)
 - [data structures](#data-structures) (9)
 - [dfs and similar](#dfs-and-similar) (3)
 - [divide and conquer](#divide-and-conquer) (1)
@@ -31,7 +31,7 @@
 - [greedy](#greedy) (97)
 - [hashing](#hashing) (2)
 - [implementation](#implementation) (103)
-- [math](#math) (110)
+- [math](#math) (111)
 - [number theory](#number-theory) (30)
 - [probabilities](#probabilities) (1)
 - [shortest paths](#shortest-paths) (1)
@@ -196,6 +196,7 @@
 | 2259C | [101](https://codeforces.com/contest/2259/problem/C) | 1000 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2259/C%20-%20101/solution.cpp) |
 | 2259D | [MEX Multiset](https://codeforces.com/contest/2259/problem/D) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2259/D%20-%20MEX%20Multiset/solution.cpp) |
 | 2292C | [Finding Shapes in the Clouds](https://codeforces.com/contest/2292/problem/C) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2292/C%20-%20Finding%20Shapes%20in%20the%20Clouds/solution.cpp) |
+| 2304C | [Minimum Difference](https://codeforces.com/contest/2304/problem/C) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2304/C%20-%20Minimum%20Difference/solution.cpp) |
 
 ### data structures
 
@@ -613,6 +614,7 @@
 | 2244B | [Nikita and Books](https://codeforces.com/contest/2244/problem/B) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2244/B%20-%20Nikita%20and%20Books/solution.cpp) |
 | 2259B | [Minus Two](https://codeforces.com/contest/2259/problem/B) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2259/B%20-%20Minus%20Two/solution.cpp) |
 | 2292A | [Picnic for Two](https://codeforces.com/contest/2292/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2292/A%20-%20Picnic%20for%20Two/solution.cpp) |
+| 2304C | [Minimum Difference](https://codeforces.com/contest/2304/problem/C) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2304/C%20-%20Minimum%20Difference/solution.cpp) |
 
 ### number theory
 
