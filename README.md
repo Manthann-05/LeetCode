@@ -6,14 +6,14 @@
 
 | Total Problems | Topics |
 |---|---|
-| 256 | 26 |
+| 257 | 26 |
 
 ---
 
 ## 📂 Topic-Wise Problems
 
 - [*special](#special) (2)
-- [Uncategorized](#uncategorized) (6)
+- [Uncategorized](#uncategorized) (7)
 - [binary search](#binary-search) (9)
 - [bitmasks](#bitmasks) (13)
 - [brute force](#brute-force) (47)
@@ -58,6 +58,7 @@
 | 2297A | [Insert a Number](https://codeforces.com/contest/2297/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2297/A%20-%20Insert%20a%20Number/solution.cpp) |
 | 2297B | [Cut by GCD](https://codeforces.com/contest/2297/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2297/B%20-%20Cut%20by%20GCD/solution.cpp) |
 | 2304B | [The Last Piece](https://codeforces.com/contest/2304/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2304/B%20-%20The%20Last%20Piece/solution.cpp) |
+| 2305A | [Quiet-Hour Alarm](https://codeforces.com/contest/2305/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2305/A%20-%20Quiet-Hour%20Alarm/solution.cpp) |
 
 ### binary search
 
