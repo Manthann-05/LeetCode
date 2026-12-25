@@ -6,23 +6,23 @@
 
 | Total Problems | Topics |
 |---|---|
-| 259 | 26 |
+| 261 | 26 |
 
 ---
 
 ## 📂 Topic-Wise Problems
 
 - [*special](#special) (2)
-- [Uncategorized](#uncategorized) (9)
+- [Uncategorized](#uncategorized) (10)
 - [binary search](#binary-search) (9)
 - [bitmasks](#bitmasks) (13)
-- [brute force](#brute-force) (47)
+- [brute force](#brute-force) (48)
 - [combinatorics](#combinatorics) (2)
 - [constructive algorithms](#constructive-algorithms) (43)
 - [data structures](#data-structures) (9)
 - [dfs and similar](#dfs-and-similar) (3)
 - [divide and conquer](#divide-and-conquer) (1)
-- [dp](#dp) (15)
+- [dp](#dp) (16)
 - [dsu](#dsu) (1)
 - [games](#games) (7)
 - [geometry](#geometry) (2)
@@ -30,7 +30,7 @@
 - [graphs](#graphs) (1)
 - [greedy](#greedy) (97)
 - [hashing](#hashing) (2)
-- [implementation](#implementation) (103)
+- [implementation](#implementation) (104)
 - [math](#math) (111)
 - [number theory](#number-theory) (30)
 - [probabilities](#probabilities) (1)
@@ -61,6 +61,7 @@
 | 2305A | [Quiet-Hour Alarm](https://codeforces.com/contest/2305/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2305/A%20-%20Quiet-Hour%20Alarm/solution.cpp) |
 | 2305B | [Stable Wall](https://codeforces.com/contest/2305/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2305/B%20-%20Stable%20Wall/solution.cpp) |
 | 2305C | [Who Clapped?](https://codeforces.com/contest/2305/problem/C) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2305/C%20-%20Who%20Clapped%3F/solution.cpp) |
+| 2305E | [No Trace](https://codeforces.com/contest/2305/problem/E) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2305/E%20-%20No%20Trace/solution.cpp) |
 
 ### binary search
 
@@ -107,6 +108,7 @@
 | 271A | [Beautiful Year](https://codeforces.com/contest/271/problem/A) | 800 | [C++17 (GCC 7-32)](https://github.com/Manthann-05/LeetCode/blob/HEAD/271/A%20-%20Beautiful%20Year/solution.cpp) |
 | 476B | [Dreamoon and WiFi](https://codeforces.com/contest/476/problem/B) | 1300 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/476/B%20-%20Dreamoon%20and%20WiFi/solution.cpp) |
 | 546A | [Soldier and Bananas](https://codeforces.com/contest/546/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/546/A%20-%20Soldier%20and%20Bananas/solution.cpp) |
+| 580A | [Kefa and First Steps](https://codeforces.com/contest/580/problem/A) | 900 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/580/A%20-%20Kefa%20and%20First%20Steps/solution.cpp) |
 | 898B | [Proper Nutrition](https://codeforces.com/contest/898/problem/B) | 1100 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/898/B%20-%20Proper%20Nutrition/solution.cpp) |
 | 1097A | [Gennady and a Card Game](https://codeforces.com/contest/1097/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/1097/A%20-%20Gennady%20and%20a%20Card%20Game/solution.cpp) |
 | 1244B | [Rooms and Staircases](https://codeforces.com/contest/1244/problem/B) | 1000 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/1244/B%20-%20Rooms%20and%20Staircases/solution.cpp) |
@@ -234,6 +236,7 @@
 | # | Problem | Difficulty | Solution |
 |---|---------|------------|----------|
 | 476B | [Dreamoon and WiFi](https://codeforces.com/contest/476/problem/B) | 1300 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/476/B%20-%20Dreamoon%20and%20WiFi/solution.cpp) |
+| 580A | [Kefa and First Steps](https://codeforces.com/contest/580/problem/A) | 900 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/580/A%20-%20Kefa%20and%20First%20Steps/solution.cpp) |
 | 702A | [Maximum Increase](https://codeforces.com/contest/702/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/702/A%20-%20Maximum%20Increase/solution.cpp) |
 | 1459B | [Move and Turn](https://codeforces.com/contest/1459/problem/B) | 1300 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/1459/B%20-%20Move%20and%20Turn/solution.cpp) |
 | 1472D | [Even-Odd Game](https://codeforces.com/contest/1472/problem/D) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/1472/D%20-%20Even-Odd%20Game/solution.cpp) |
@@ -434,6 +437,7 @@
 | 514A | [Chewbaсca and Number](https://codeforces.com/contest/514/problem/A) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/514/A%20-%20Chewba%D1%81ca%20and%20Number/solution.cpp) |
 | 520A | [Pangram](https://codeforces.com/contest/520/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/520/A%20-%20Pangram/solution.cpp) |
 | 546A | [Soldier and Bananas](https://codeforces.com/contest/546/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/546/A%20-%20Soldier%20and%20Bananas/solution.cpp) |
+| 580A | [Kefa and First Steps](https://codeforces.com/contest/580/problem/A) | 900 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/580/A%20-%20Kefa%20and%20First%20Steps/solution.cpp) |
 | 660A | [Co-prime Array](https://codeforces.com/contest/660/problem/A) | 1200 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/660/A%20-%20Co-prime%20Array/solution.cpp) |
 | 702A | [Maximum Increase](https://codeforces.com/contest/702/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/702/A%20-%20Maximum%20Increase/solution.cpp) |
 | 723A | [The New Year: Meeting Friends](https://codeforces.com/contest/723/problem/A) | 800 | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/723/A%20-%20The%20New%20Year%3A%20Meeting%20Friends/solution.cpp) |
