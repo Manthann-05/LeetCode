@@ -6,14 +6,14 @@
 
 | Total Problems | Topics |
 |---|---|
-| 265 | 26 |
+| 266 | 26 |
 
 ---
 
 ## 📂 Topic-Wise Problems
 
 - [*special](#special) (2)
-- [Uncategorized](#uncategorized) (12)
+- [Uncategorized](#uncategorized) (13)
 - [binary search](#binary-search) (10)
 - [bitmasks](#bitmasks) (13)
 - [brute force](#brute-force) (49)
@@ -59,6 +59,7 @@
 | 2297B | [Cut by GCD](https://codeforces.com/contest/2297/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2297/B%20-%20Cut%20by%20GCD/solution.cpp) |
 | 2300A | [Blue Candies Only](https://codeforces.com/contest/2300/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2300/A%20-%20Blue%20Candies%20Only/solution.cpp) |
 | 2300B | [Fish Love Bottle](https://codeforces.com/contest/2300/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2300/B%20-%20Fish%20Love%20Bottle/solution.cpp) |
+| 2300C | [Between Neighbors](https://codeforces.com/contest/2300/problem/C) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2300/C%20-%20Between%20Neighbors/solution.cpp) |
 | 2304B | [The Last Piece](https://codeforces.com/contest/2304/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2304/B%20-%20The%20Last%20Piece/solution.cpp) |
 | 2305A | [Quiet-Hour Alarm](https://codeforces.com/contest/2305/problem/A) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2305/A%20-%20Quiet-Hour%20Alarm/solution.cpp) |
 | 2305B | [Stable Wall](https://codeforces.com/contest/2305/problem/B) | Unrated | [C++23 (GCC 14-64, msys2)](https://github.com/Manthann-05/LeetCode/blob/HEAD/2305/B%20-%20Stable%20Wall/solution.cpp) |
